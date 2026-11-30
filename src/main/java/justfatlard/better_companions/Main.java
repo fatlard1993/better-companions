@@ -134,9 +134,12 @@ public class Main implements ModInitializer {
 		PandoricalApi.actionMenus().suggestMenu(MOD_ID + ":companions", "Companions", java.util.List.of(
 			ActionMenuApi.Button.runs("minecraft:goat_horn", "Whistle", "companions whistle"),
 			ActionMenuApi.Button.runs("minecraft:leather_horse_armor", "Unequip", "companions unequip"),
-			ActionMenuApi.Button.runs("minecraft:lead", "Release", "companions release"),
-			// Friends your companions leave alone, picked by face.
-			ActionMenuApi.Button.runs("minecraft:player_head", "Friend", "companions friend add {players}")));
+			// Shears, for the lead cut: a lead is what holding on looks like.
+			ActionMenuApi.Button.runs("minecraft:shears", "Release", "companions release"),
+			// Friends your companions leave alone, picked by face, in the same head and skull the
+			// locks share and unshare with.
+			ActionMenuApi.Button.runs("minecraft:player_head", "Add friend", "companions friend add {players}"),
+			ActionMenuApi.Button.runs("minecraft:skeleton_skull", "Unfriend", "companions friend remove {players}")));
 
 		PandoricalApi.commandHelp().describe("/companions whistle", "Call every companion of yours to you.");
 		PandoricalApi.commandHelp().describe("/companions pet", "Make a fuss of the nearest animal.");

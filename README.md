@@ -36,7 +36,7 @@ It has to be a crouch: for most of the table the offering is also what breeds th
 | `/companions friend list` | Lists yours |
 | `/companions friend all` | Operators only: everyone online befriends everyone, both ways |
 
-Whistle, Unequip, Release and Friend are also offered as action-menu buttons.
+Whistle, Unequip, Release, Add friend and Unfriend are also offered as action-menu buttons.
 
 ## Following, waiting and fighting
 
