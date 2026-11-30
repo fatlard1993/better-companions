@@ -32,8 +32,8 @@ import java.util.UUID;
 
 /**
  * Petting any animal, a dog that has waited long enough getting up to potter about its spot, a
- * following dog coming through a portal while a waiting one stays, and a whistle that reaches the
- * one that stayed.
+ * following dog coming along on a teleport and through a portal while a waiting one stays, and a
+ * whistle that reaches the one that stayed.
  */
 public final class CompanionBehaviour implements FabricClientGameTest {
 
@@ -100,6 +100,28 @@ public final class CompanionBehaviour implements FabricClientGameTest {
 				return wolf.getUUID();
 			});
 			context.waitTicks(5);
+
+			// A teleport within the dimension, far past where the dog could walk or see: it comes
+			// anyway, and the waiting dog stays. This is the trip that used to strand a pack.
+			BlockPos away = spawn.east(600);
+			server.runOnServer(s -> {
+				ServerLevel level = s.overworld();
+				for (int x = -4; x <= 4; x++) for (int z = -4; z <= 4; z++) {
+					level.setBlockAndUpdate(away.offset(x, -1, z), Blocks.STONE.defaultBlockState());
+					for (int y = 0; y <= 2; y++) level.setBlockAndUpdate(away.offset(x, y, z), Blocks.AIR.defaultBlockState());
+				}
+				connection.getServerPlayer().teleportTo(away.getX() + 0.5, away.getY(), away.getZ() + 0.5);
+			});
+			context.waitTicks(10);
+			server.runOnServer(s -> {
+				Entity dog = s.overworld().getEntity(follower);
+				check(dog != null && dog.distanceTo(connection.getServerPlayer()) < 8,
+					"the following dog was left behind by a teleport");
+				Entity waiting = s.overworld().getEntity(sitter);
+				check(waiting == null || waiting.position().distanceTo(Vec3.atBottomCenterOf(yard)) < 9,
+					"the waiting dog came along on a teleport");
+			});
+
 			server.runOnServer(s -> {
 				ServerPlayer player = connection.getServerPlayer();
 				ServerLevel nether = s.getLevel(Level.NETHER);

@@ -9,7 +9,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Where a companion is put down when it turns up beside you.
  *
- * <p>Both ways an animal arrives - through a portal at your heels, or called in by a whistle - want
+ * <p>Both ways an animal arrives - at your heels through a portal or a teleport, or called in by a whistle - want
  * the same thing: a patch of floor near you with room to stand on it. Asked of the level being
  * arrived in rather than the one being left, so it answers the same way across a dimension.
  */
