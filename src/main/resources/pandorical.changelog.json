@@ -3,6 +3,10 @@
     "Sixteen more animals can be befriended, and will follow, wait and fight alongside you the way only a wolf could before."
   ],
   "versions": {
+    "1.1.10": [
+      "Companions come along on teleports, not only through portals.",
+      "Release wears shears, and friends are added and taken off with Add friend and Unfriend."
+    ],
     "1.1.9": [
       "Describes itself in one short line of what it adds."
     ],
