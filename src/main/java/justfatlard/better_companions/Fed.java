@@ -3,7 +3,9 @@ package justfatlard.better_companions;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
@@ -35,6 +37,9 @@ public final class Fed {
 			if (animal.isFood(player.getItemInHand(hand))) note(player, animal, level.getGameTime());
 			return InteractionResult.PASS;
 		});
+		// Keyed by player and stamped with one world's clock: neither means anything after they go.
+		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> fed.remove(handler.getPlayer().getUUID()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> fed.clear());
 	}
 
 	private static void note(Player player, Animal animal, long now) {
