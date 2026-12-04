@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Generate Better Companions' mod menu icon: a cow, and a heart over it.
+"""Generate Better Companions' mod menu icon: a cow with a tamed wolf's red
+collar round its neck, a bone dropped at its hoof and a heart over it.
 
-The cow's own face out of its entity sheet, and the hearts a tamed animal
-shows, which is the whole mod in one look: the animals that could never be
-befriended, befriended. Source pixels are read straight out of the vanilla
-Minecraft jar and scaled nearest neighbour, never smoothed.
+A companion cow is still a cow, so it is the cow's own entity skin, laid out
+as the game models it: side on, each cube showing the face box UV puts there,
+the flank of the body cube turned to lie along it. Only its head is turned,
+to look out of the picture the way a mob looks round at a player, so its face
+shows. The pet is in the cues: the collar is vanilla's wolf_collar band,
+tinted the red a tamed wolf's collar is until dyed; the bone is the wolf's
+taming item; the heart is vanilla's heart particle. Sky and a strip of grass
+blocks for a ground, as gold-golem's icon has. Source pixels are read straight
+out of the vanilla Minecraft jar and scaled nearest neighbour, never smoothed.
 
 Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the
 same script generated art approach as the rest of the suite. Deterministic:
@@ -19,7 +25,6 @@ import struct
 import sys
 import zipfile
 import zlib
-from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "src/main/resources/assets/better-companions-justfatlard/icon.png")
@@ -198,44 +203,122 @@ def scale(pixels, n):
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
 def crop(pixels, left, top, width, height):
     return [row[left:left + width] for row in pixels[top:top + height]]
 
 
-def shade(px, factor):
-    """Darken (or brighten) a pixel, alpha untouched."""
-    return tuple(min(255, int(c * factor)) for c in px[:3]) + (px[3],)
+def canvas(width, height, colour=CLEAR):
+    return [[colour] * width for _ in range(height)]
 
 
-FACE = (6, 6, 8, 8)      # the head's front face on the 64x64 cow sheet
-HORN = (22, 0, 1, 3)     # one horn, as the sheet draws it
+def paste(target, sprite, left, top):
+    """Lay a sprite on the target, its transparent pixels left out."""
+    for y, row in enumerate(sprite):
+        for x, px in enumerate(row):
+            if px[3] and 0 <= top + y < len(target) and 0 <= left + x < len(target[0]):
+                target[top + y][left + x] = px
+
+
+def mirror(sprite):
+    return [row[::-1] for row in sprite]
+
+
+def darken(sprite, factor):
+    """Shade a sprite, as a face turned away from the light would be."""
+    return [[tuple(int(c * factor) for c in px[:3]) + (px[3],) if px[3] else px
+             for px in row] for row in sprite]
+
+
+def outline(sprite, colour):
+    """A one pixel rim round everything opaque, so a shape holds its edge when
+    the mod menu draws the icon at 32px."""
+    h, w = len(sprite), len(sprite[0])
+    out = [row[:] for row in sprite]
+    for y in range(h):
+        for x in range(w):
+            if sprite[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and sprite[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = colour
+    return out
+
+
+SKY = (0x78, 0xA7, 0xFF, 0xFF)
+RIM = (0x14, 0x0E, 0x06, 0xFF)
+COLLAR_RED = (0xB0, 0x2E, 0x26)  # DyeColor.RED, a tamed wolf's collar until dyed
+
+
+def collar(width):
+    """The wolf collar's front, two rows: the far edge of its top face over
+    the band itself, stretched to the given length by repeating the middle
+    and keeping the darker ends where it turns away. Grey in the texture,
+    tinted red the way the game tints it."""
+    texture = vanilla("entity/wolf/wolf_collar.png")
+    rows = []
+    for v in (0, 7):
+        grey = [texture[v][u][0] for u in range(28, 36)]
+        grey = grey[:2] + [grey[3]] * (width - 4) + grey[-2:]
+        rows.append([tuple(c * g // 255 for c in COLLAR_RED) + (255,) for g in grey])
+    return rows
+
+
+def turn(sprite):
+    """Quarter turn clockwise: the body cube lies along the cow, so its flank
+    stands on end in the sheet."""
+    h = len(sprite)
+    return [[sprite[h - 1 - y][x] for y in range(h)] for x in range(len(sprite[0]))]
+
+
+def cow():
+    """The cow as the game models it, side on and facing right, one pixel to
+    a model unit: the body cube's flank, the near legs and, a step apart from
+    them and in shadow, the far ones, as it walks. Its head is turned to look
+    out of the picture the way a mob turns to look at a player, so it is the
+    head's front face that shows."""
+    skin = vanilla("entity/cow/cow_temperate.png")
+    sprite = canvas(23, 25)
+    near = crop(skin, 0, 20, 4, 12)                  # a leg's outer side
+    far = darken(crop(skin, 8, 20, 4, 12), 0.7)
+    paste(sprite, far, 3, 13)
+    paste(sprite, far, 11, 13)
+    paste(sprite, turn(crop(skin, 52, 1, 1, 6)), 0, 13)   # udder
+    paste(sprite, turn(crop(skin, 18, 14, 10, 18)), 0, 3)  # flank
+    paste(sprite, near, 1, 13)
+    paste(sprite, near, 13, 13)
+    # The collar round its neck, where the head meets the body: the band
+    # stood on end at the shoulder, just behind the turned head.
+    paste(sprite, turn(collar(10)), 12, 3)
+    paste(sprite, crop(skin, 6, 6, 8, 8), 14, 1)     # face
+    paste(sprite, crop(skin, 2, 34, 6, 3), 15, 6)    # muzzle
+    horn = crop(skin, 23, 1, 1, 3)
+    paste(sprite, horn, 13, 0)
+    paste(sprite, horn, 22, 0)
+    return sprite
+
+
+def rimmed(sprite, n, left, top):
+    """The sprite scaled n times onto a clear 128 square, rimmed."""
+    layer = canvas(128, 128)
+    paste(layer, scale(sprite, n), left, top)
+    return outline(layer, RIM)
 
 
 def build_icon():
-    cow = vanilla("entity/cow/cow_temperate.png")
-    sprite = blank()
-    face = crop(cow, *FACE)
-    stamp(sprite, face, 4, 8)
-    horn = crop(cow, *HORN)
-    stamp(sprite, horn, 3, 7)
-    stamp(sprite, horn, 12, 7)
-    heart = vanilla("gui/sprites/hud/heart/full.png")
-    stamp(sprite, heart, 4, -1)
-    return scale(sprite, 8)
+    icon = canvas(128, 128, SKY)
+    ground = canvas(128, 128)
+    side = scale(vanilla("block/grass_block_side.png"), 2)
+    for x in range(0, 128, 32):
+        paste(ground, side, x, 116)
+    paste(icon, outline(ground, RIM), 0, 0)
+    # Four to a unit, its hooves two pixels into the grass.
+    paste(icon, rimmed(cow(), 4, 14, 18), 0, 0)
+    # A bone dropped at its front hoof, at the size a dropped item shows.
+    bone = outline(scale(vanilla("item/bone.png"), 2), RIM)
+    paste(icon, bone, 78, 84)
+    heart = outline(scale(vanilla("particle/heart.png"), 2), RIM)
+    paste(icon, heart, 104, 4)
+    return icon
 
 
 if __name__ == "__main__":
