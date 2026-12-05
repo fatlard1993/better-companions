@@ -3,6 +3,12 @@
     "Sixteen more animals can be befriended, and will follow, wait and fight alongside you the way only a wolf could before."
   ],
   "versions": {
+    "1.1.11": [
+      "The animals a player fed lately are forgotten when they leave, and everyone's when the server stops.",
+      "A mod menu icon: a cow side on, its head turned to look out, a tamed wolf's red collar round its neck at the shoulder, a bone at its hoof and a heart over it.",
+      "Watching for a teleport no longer makes a new record for every player on every tick.",
+      "Where each player last stood is forgotten when the server stops, so the next world never holds the last one's players."
+    ],
     "1.1.10": [
       "Companions come along on teleports, not only through portals.",
       "Release wears shears, and friends are added and taken off with Add friend and Unfriend."
