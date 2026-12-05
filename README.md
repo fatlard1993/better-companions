@@ -17,6 +17,8 @@ It has to be a crouch: for most of the table the offering is also what breeds th
 
 **Wolves, cats and parrots** are tamed the way the game already tames them. They are companions here too, and everything below applies to them.
 
+Win over an animal while seven others are following within 24 blocks and you earn *Warband*.
+
 ## Controls
 
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. One order for every companion, a wolf included. A cow still takes a bucket, a sheep shears and a mooshroom a bowl, because the order needs an empty hand.
@@ -42,8 +44,8 @@ Whistle, Unequip, Release, Add friend and Unfriend are also offered as action-me
 
 - **They fight for you**, whether you started it or not, and fight back when something hits them. Never against a friend (see Friends).
 - **They settle in.** A waiting companion sits. After five minutes it potters about within a few blocks of where you left it and lies down now and then. It is still there when you come back. A dog or cat told to sit does the same, and stays told to sit, so it neither follows nor fights.
-- **They come with you through portals and teleports.** Companions following you within 16 blocks of where you step through a portal, or of where you teleport from (any teleport: commands, teleport mods, an ender pearl thrown over 32 blocks), come out beside you at the other end. One told to wait, on a lead, or with a rider stays behind.
-- **The whistle reaches all of them**, anywhere in the world or in another dimension. Those already within 12 blocks stay where they stand; the rest are put down nearby and walk the last stretch. One on a lead or carrying a rider stays put. A whistle cancels a stay order.
+- **They come with you through portals and teleports.** Companions following you within 16 blocks of where you step through a portal, or of where you teleport from (any teleport: commands, teleport mods, an ender pearl thrown over 32 blocks), come out beside you at the other end. One told to wait, on a lead, riding something or carrying a rider stays behind.
+- **The whistle reaches all of them**, anywhere in the world or in another dimension. Those already within 12 blocks stay where they stand; the rest are put down nearby and walk the last stretch. One on a lead or riding something stays put. A whistle cancels a stay order.
 
 The whistle only knows about a companion once it has been loaded with this mod installed. One left somewhere before that and not visited since will not answer; walk past it once and it will.
 
