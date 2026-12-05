@@ -6,6 +6,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.server.level.ServerLevel;
@@ -90,6 +91,8 @@ public final class TravelFollow {
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
 			lastSeen.remove(handler.getPlayer().getUUID()));
+		// The next world in this game runs on a fresh server, whose players and levels these are not.
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> lastSeen.clear());
 	}
 
 	private static void bring(ServerPlayer player, ServerLevel fromLevel, Vec3 from, ServerLevel destination) {
