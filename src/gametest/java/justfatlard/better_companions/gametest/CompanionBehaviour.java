@@ -76,9 +76,12 @@ public final class CompanionBehaviour implements FabricClientGameTest {
 				Companions.setState(wolf, state.sittingAt(s.overworld().getGameTime() - StayGoal.SETTLE_TICKS - 20,
 					state.post().orElse(yard)));
 			});
+			// Until it has both stood and walked off its spot: its pottering is the game's own
+			// random stroll, which sets off on about one tick in a hundred and twenty, so a fixed
+			// short watch fails now and then on a dog that simply had not yet felt like walking.
 			double furthest = 0;
 			boolean stood = false;
-			for (int tick = 0; tick < 400; tick++) {
+			for (int tick = 0; tick < 1200 && !(stood && furthest > 1.0); tick++) {
 				context.waitTick();
 				double[] seen = server.computeOnServer(s -> {
 					Wolf wolf = (Wolf) s.overworld().getEntity(sitter);
