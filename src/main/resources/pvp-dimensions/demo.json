@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Pip", "disguise": "minecraft:wolf" },
     "name": "Better Companions",
     "icon": "minecraft:lead",
     "about": [
