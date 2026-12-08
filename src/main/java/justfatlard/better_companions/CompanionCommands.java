@@ -1,7 +1,7 @@
 package justfatlard.better_companions;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import java.util.Collection;
 import java.util.UUID;
 import java.util.List;
@@ -14,6 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 
+import net.minecraft.commands.CommandPermissionLevels;
 /**
  * Naming your friends, calling everyone in, and letting one go.
  *
@@ -42,14 +43,14 @@ public final class CompanionCommands {
 						.executes(context -> addFriends(context.getSource(),
 							GameProfileArgument.getGameProfiles(context, "player")))))
 				.then(Commands.literal("remove")
-					.then(Commands.argument("player", StringArgumentType.word())
+					.then(Commands.argument("player", StringArgument.word())
 						.executes(context -> removeFriend(context.getSource(),
-							StringArgumentType.getString(context, "player")))))
+							StringArgument.getString(context, "player")))))
 				.then(Commands.literal("list")
 					.executes(context -> listFriends(context.getSource())))
 				// For an operator: everyone here is on everyone's side, in one go.
 				.then(Commands.literal("all")
-					.requires(source -> Commands.LEVEL_GAMEMASTERS.check(source.permissions()))
+					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.executes(context -> befriendAll(context.getSource())))));
 	}
 
