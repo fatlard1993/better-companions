@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/better-companions"
+    "sources": "https://github.com/fatlard1993/better-companions",
+    "issues": "https://github.com/fatlard1993/better-companions/issues"
   },
   "license": "MIT",
   "icon": "assets/better-companions-justfatlard/icon.png",
