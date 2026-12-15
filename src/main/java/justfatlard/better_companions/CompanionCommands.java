@@ -36,7 +36,10 @@ public final class CompanionCommands {
 			.then(Commands.literal("unequip")
 				.executes(context -> unequipNearby(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("release")
-				.executes(context -> releaseNearest(context.getSource().getPlayerOrException())))
+				.executes(context -> askRelease(context.getSource().getPlayerOrException()))
+				.then(Commands.argument("companion", StringArgument.word())
+					.executes(context -> release(context.getSource().getPlayerOrException(),
+						StringArgument.getString(context, "companion")))))
 			.then(Commands.literal("friend")
 				.then(Commands.literal("add")
 					.then(Commands.argument("player", GameProfileArgument.gameProfile())
@@ -119,14 +122,42 @@ public final class CompanionCommands {
 	}
 
 	/**
-	 * Let the nearest companion go.
+	 * Asks before letting the nearest companion go, with a button that lets go of that one.
 	 *
 	 * <p>The nearest one, and close, because this is the end of the relationship and the animal you
 	 * are standing next to is the one you mean. Letting go of one you cannot see is the mod menu's,
-	 * where the whole list is laid out and there is something to pick from.
+	 * where the whole list is laid out and there is something to pick from. It asks because the
+	 * action menu's Release button runs this, and a mis-tap there can't be taken back.
 	 */
-	private static int releaseNearest(ServerPlayer player) {
+	private static int askRelease(ServerPlayer player) {
 		var nearby = nearest(player, mob -> true);
+		if (nearby.isEmpty()) {
+			player.sendSystemMessage(Component.translatable(
+				"command.better-companions-justfatlard.release.none"));
+			return 0;
+		}
+
+		Mob letting = nearby.getFirst();
+		String command = "/companions release " + letting.getUUID();
+		player.sendSystemMessage(Component.translatable("command.better-companions-justfatlard.release.ask", letting.getDisplayName())
+			.append(" ")
+			.append(Component.translatable("command.better-companions-justfatlard.release.button").withStyle(style -> style
+				.withColor(net.minecraft.ChatFormatting.RED)
+				.withClickEvent(new net.minecraft.network.chat.ClickEvent.RunCommand(command))
+				.withHoverEvent(new net.minecraft.network.chat.HoverEvent.ShowText(
+					Component.translatable("command.better-companions-justfatlard.release.hover", letting.getDisplayName()))))));
+		return 1;
+	}
+
+	/** Lets go of the companion the ask named, if it is still yours and still within reach. */
+	private static int release(ServerPlayer player, String id) {
+		UUID wanted;
+		try {
+			wanted = UUID.fromString(id);
+		} catch (IllegalArgumentException malformed) {
+			return 0;
+		}
+		var nearby = nearest(player, mob -> mob.getUUID().equals(wanted));
 		if (nearby.isEmpty()) {
 			player.sendSystemMessage(Component.translatable(
 				"command.better-companions-justfatlard.release.none"));

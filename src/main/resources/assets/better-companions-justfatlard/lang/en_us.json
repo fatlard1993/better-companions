@@ -15,5 +15,8 @@
  "message.better-companions-justfatlard.pet.none": "No animal within reach",
  "key.better-companions-justfatlard.pet": "Pet Animal",
  "command.better-companions-justfatlard.release": "%s is no longer your companion",
- "command.better-companions-justfatlard.release.none": "No companion of yours within reach"
+ "command.better-companions-justfatlard.release.none": "No companion of yours within reach",
+ "command.better-companions-justfatlard.release.ask": "Let %s go for good?",
+ "command.better-companions-justfatlard.release.button": "[Let go]",
+ "command.better-companions-justfatlard.release.hover": "%s will be yours no longer"
 }

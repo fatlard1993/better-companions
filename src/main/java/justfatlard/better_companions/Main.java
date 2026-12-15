@@ -98,8 +98,8 @@ public class Main implements ModInitializer {
 		// nobody can see any other way. Read from the roster rather than from the world, which is
 		// the only list that knows about the ones that are asleep.
 		PandoricalApi.settings().group(MOD_ID, "Better Companions")
-			.list("companions", "Companions", CompanionMenu::of, CompanionMenu::dismiss)
-			.describe("Everything that follows you, and where it is; the button lets one go for good");
+			.list("companions", "Companions", CompanionMenu::of, CompanionMenu::dismiss, "Let go?")
+			.describe("Everything that follows you, and where it is; the button, pressed twice, lets one go for good");
 
 		PandoricalApi.settings().group(MOD_ID, "Better Companions")
 			.list("friends", "Friends",
@@ -145,7 +145,7 @@ public class Main implements ModInitializer {
 		PandoricalApi.commandHelp().describe("/companions pet", "Make a fuss of the nearest animal.");
 		PandoricalApi.commandHelp().describe("/companions unequip", "Take the armour off the nearest companion.");
 		PandoricalApi.commandHelp().describe("/companions release",
-			"Let the nearest companion go; the mods menu lists the rest.");
+			"Asks before letting the nearest companion go; the mods menu lists the rest.");
 		PandoricalApi.commandHelp().describe("/companions friend",
 			"Who your companions will not fight back against.");
 

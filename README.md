@@ -34,9 +34,9 @@ Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, 
 
 ## Releasing
 
-`/companions release`, or the Release button, lets a companion go. The owner, the stay order and its line in the list all go, and any armour it wore comes back to you wherever you are. Offer it the same thing again and it comes back; a wolf, cat or parrot wants what the game asks for.
+`/companions release`, or the Release button, asks first: it names your nearest companion, and its **[Let go]** button lets that one go. The owner, the stay order and its line in the list all go, and any armour it wore comes back to you wherever you are. Offer it the same thing again and it comes back; a wolf, cat or parrot wants what the game asks for.
 
-To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex - nearby`, `Cow - 312 blocks away`, `Panda - the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. **The button has no second press**: a misclick costs you that companion.
+To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex - nearby`, `Cow - 312 blocks away`, `Panda - the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. The button asks first: it reads **Let go?** after one press, and a second press lets that companion go. Pressing anything else calls it off.
 
 ## Getting hit
 
@@ -68,7 +68,7 @@ These rules apply to the game's own tamed wolves, cats and parrots too: they kee
 | `/companions whistle` | Calls every companion you have |
 | `/companions pet` | Pets the animal you are looking at, or the nearest within reach |
 | `/companions unequip` | Takes the armour off your nearest companion within 8 blocks |
-| `/companions release` | Lets your nearest companion within 8 blocks go for good |
+| `/companions release` | Asks before letting your nearest companion within 8 blocks go for good |
 | `/companions friend add <player>` | Adds a friend |
 | `/companions friend remove <name>` | Removes one |
 | `/companions friend list` | Lists yours |

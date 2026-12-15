@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.better_companions.gametest.CompanionBehaviour",
-			"justfatlard.better_companions.gametest.PettingLooks"
+			"justfatlard.better_companions.gametest.PettingLooks",
+			"justfatlard.better_companions.gametest.ReleaseAsks"
 		]
 	},
 	"depends": {
