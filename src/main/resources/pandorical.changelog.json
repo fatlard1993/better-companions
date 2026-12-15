@@ -1,6 +1,7 @@
 {
+  "group": "Creatures",
   "overview": [
-    "Sixteen more animals can be befriended, and will follow, wait and fight alongside you the way only a wolf could before."
+    "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
     "1.1.14": [

@@ -19,27 +19,6 @@ It has to be a crouch: for most of the table the offering is also what breeds th
 
 Win over an animal while seven others are following within 24 blocks and you earn *Warband*.
 
-## Controls
-
-- **Crouch and click with an empty hand** on your own companion: wait here, or come along again. One order for every companion, a wolf included. A cow still takes a bucket, a sheep shears and a mooshroom a bowl, because the order needs an empty hand.
-- **Plain click with an empty hand** on any animal: pet it (below). On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the pet key or command for those.
-- **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
-- **Click with horse armour**: puts it on (see Companion armour).
-- **V** whistles. A second key pets. Both are in your controls screen under "Pandorical" and rebind like any other; the pet key may arrive unbound, so bind it there or use the command.
-
-| Command | Does |
-|---|---|
-| `/companions whistle` | Calls every companion you have |
-| `/companions pet` | Pets the animal you are looking at, or the nearest within reach |
-| `/companions unequip` | Takes the armour off your nearest companion within 8 blocks |
-| `/companions release` | Lets your nearest companion within 8 blocks go for good |
-| `/companions friend add <player>` | Adds a friend |
-| `/companions friend remove <name>` | Removes one |
-| `/companions friend list` | Lists yours |
-| `/companions friend all` | Operators only: everyone online befriends everyone, both ways |
-
-Whistle, Unequip, Release, Add friend and Unfriend are also offered as action-menu buttons.
-
 ## Following, waiting and fighting
 
 - **They fight for you**, whether you started it or not, and fight back when something hits them. Never against a friend (see Friends).
@@ -76,6 +55,26 @@ Each player keeps their own list. It is also on the Better Companions page of th
 
 These rules apply to the game's own tamed wolves, cats and parrots too: they keep their vanilla following and sitting, but never go for a friend.
 
+## Controls
+
+- **Crouch and click with an empty hand** on your own companion: wait here, or come along again. One order for every companion, a wolf included. A cow still takes a bucket, a sheep shears and a mooshroom a bowl, because the order needs an empty hand.
+- **Plain click with an empty hand** on any animal: pet it (below). On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the pet key or command for those.
+- **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
+- **Click with horse armour**: puts it on (see Companion armour).
+- **V** whistles. A second key pets. Both are in your controls screen under "Pandorical" and rebind like any other; the pet key may arrive unbound, so bind it there or use the command.
+
+| Command | Does |
+|---|---|
+| `/companions whistle` | Calls every companion you have |
+| `/companions pet` | Pets the animal you are looking at, or the nearest within reach |
+| `/companions unequip` | Takes the armour off your nearest companion within 8 blocks |
+| `/companions release` | Lets your nearest companion within 8 blocks go for good |
+| `/companions friend add <player>` | Adds a friend |
+| `/companions friend remove <name>` | Removes one |
+| `/companions friend list` | Lists yours |
+
+Whistle, Unequip, Release, Add friend and Unfriend are also offered as action-menu buttons.
+
 ## Farm animals
 
 Your companions join in when you hit a cow. Two things keep them out of it:
@@ -89,21 +88,27 @@ Horse armour, in all six tiers, fits any companion. Right-click a companion with
 
 On a snow golem it is a coat as well: an armoured snow golem does not melt in warm biomes or in the rain.
 
-With Pandorical on the client, the armour is called Leather through Netherite Companion Armor, has its own icon, and is drawn on the animal wearing it, babies included. It is painted onto the skin, the way a wolf's collar is, rather than modelled standing off the body.
+The armour is called Leather through Netherite Companion Armor, has its own icon, and is drawn on the animal wearing it, babies included. It is painted onto the skin, the way a wolf's collar is, rather than modelled standing off the body.
 
 ## With other mods
 
 - [block-tip](https://github.com/fatlard1993/block-tip): looking at a wild animal tells you what befriends it; looking at a companion says whether it is yours and whether it is waiting, and what will mend it if it is hurt.
 - [village-quests](https://github.com/fatlard1993/village-quests): shepherds, farmers, butchers and cartographers remark on whatever animal is following you. Wolves, cats and parrots do not earn a comment.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Better Companions goes on the server, and **Pandorical is required there**. It adds no new items, so a vanilla client can connect: its companions still follow, wait, fight and wear armour. Without Pandorical on the client, though, there are no whistle or pet keys (the commands still work), animals without a vanilla pose stand instead of sitting or lying down, the armour looks like horse armour and is not drawn on the animal, the riding tweaks (two riders on a mount, free look) are off, and there is no mods menu for the companion list, friends list or passive-mobs switch.
 
-## Development
+### Commands for ops
+
+`/companions friend all`: everyone online befriends everyone, both ways.
+
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
