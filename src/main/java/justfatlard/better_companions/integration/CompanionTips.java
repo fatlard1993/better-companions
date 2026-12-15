@@ -38,7 +38,7 @@ public final class CompanionTips {
 			// The offering mends a hurt companion, and a hurt one is exactly when nobody remembers
 			// which item that was.
 			if (offering != null && mob.getHealth() < mob.getMaxHealth()) {
-				return whose + ", hurt - " + name(offering) + " mends it";
+				return whose + ", hurt: " + name(offering) + " mends it";
 			}
 			return whose;
 		}

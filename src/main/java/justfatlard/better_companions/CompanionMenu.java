@@ -51,7 +51,7 @@ public final class CompanionMenu {
 		}
 
 		long away = Math.round(Math.sqrt(one.where().distSqr(player.blockPosition())));
-		return away <= NEARBY ? name + " - nearby" : name + " - " + away + " blocks away";
+		return away <= NEARBY ? name + ", nearby" : name + ", " + away + " blocks away";
 	}
 
 	/**
