@@ -4,6 +4,9 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.1.15": [
+      "Letting a companion go asks first: the list's button reads Let go? and takes a second press, and /companions release and the Release button name the companion and offer a [Let go] button for it."
+    ],
     "1.1.14": [
       "Runs on Minecraft 26.4."
     ],
