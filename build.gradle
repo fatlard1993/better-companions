@@ -13,6 +13,8 @@ repositories {
 }
 
 dependencies {
+	testImplementation "org.junit.jupiter:junit-jupiter:5.12.2"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 	// Optional: block-tip integration, compile-only and never bundled. Resolved by the version
 	// block-tip declares rather than a version written down here, because Gradle never clears
 	// build/libs and a hardcoded one keeps compiling green against a jar an old build left behind.
@@ -124,3 +126,7 @@ jar {
 
 // Pandorical's test kit, Pictures included.
 apply from: file("../pandorical/testsupport.gradle")
+
+test {
+	useJUnitPlatform()
+}

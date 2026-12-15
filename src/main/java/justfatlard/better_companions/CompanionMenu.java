@@ -43,11 +43,17 @@ public final class CompanionMenu {
 		return listed;
 	}
 
+	/** Where a dimension is, by its id's path: vanilla's own say "the" already, as the_nether does. */
+	static String in(String path) {
+		String words = path.replace('_', ' ');
+		return words.startsWith("the ") ? "in " + words : "in the " + words;
+	}
+
 	private static String describe(ServerPlayer player, Roster.Whereabouts one) {
 		String name = one.name().isBlank() ? "Companion" : one.name();
 
 		if (one.dimension() != player.level().dimension()) {
-			return name + ", in the " + one.dimension().identifier().getPath().replace('_', ' ');
+			return name + ", " + in(one.dimension().identifier().getPath());
 		}
 
 		long away = Math.round(Math.sqrt(one.where().distSqr(player.blockPosition())));
