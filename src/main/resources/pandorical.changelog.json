@@ -12,7 +12,6 @@
     ],
     "1.1.11": [
       "The animals a player fed lately are forgotten when they leave, and everyone's when the server stops.",
-      "Watching for a teleport no longer makes a new record for every player on every tick.",
       "Where each player last stood is forgotten when the server stops, so the next world never holds the last one's players."
     ],
     "1.1.10": [
