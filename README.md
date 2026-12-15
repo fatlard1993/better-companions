@@ -42,7 +42,7 @@ To let go of one that is not beside you, use the companion list: the Better Comp
 
 A companion never fights back against its owner or a friend. Anyone else gets the first hit free. A second hit from the same player within 8 seconds of the first and the companion fights back against them. Any other mob that hits it is answered straight away.
 
-Grudges are forgotten when the server restarts.
+Grudges are forgotten when the server restarts, or when you close a world of your own.
 
 ## Friends
 
