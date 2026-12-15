@@ -8,10 +8,10 @@ Sixteen more animals can be befriended, and will follow, wait and fight alongsid
 
 | | | | |
 |---|---|---|---|
-| Fox - sweet berries | Panda - bamboo | Pig - carrot | Rabbit - carrot |
-| Chicken - wheat seeds | Cow - wheat | Mooshroom - wheat | Sheep - wheat |
-| Goat - wheat | Ocelot - cod | Armadillo - spider eye | Bee - honeycomb |
-| Frog - slimeball | Axolotl - tropical fish | Polar bear - salmon | Snow golem - snowball |
+| Fox: sweet berries | Panda: bamboo | Pig: carrot | Rabbit: carrot |
+| Chicken: wheat seeds | Cow: wheat | Mooshroom: wheat | Sheep: wheat |
+| Goat: wheat | Ocelot: cod | Armadillo: spider eye | Bee: honeycomb |
+| Frog: slimeball | Axolotl: tropical fish | Polar bear: salmon | Snow golem: snowball |
 
 It has to be a crouch: for most of the table the offering is also what breeds the animal, and an ordinary click still feeds it exactly as before. The same item mends the animal once it is yours.
 
@@ -36,7 +36,7 @@ Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, 
 
 `/companions release`, or the Release button, asks first: it names your nearest companion, and its **[Let go]** button lets that one go. The owner, the stay order and its line in the list all go, and any armour it wore comes back to you wherever you are. Offer it the same thing again and it comes back; a wolf, cat or parrot wants what the game asks for.
 
-To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex - nearby`, `Cow - 312 blocks away`, `Panda - the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. The button asks first: it reads **Let go?** after one press, and a second press lets that companion go. Pressing anything else calls it off.
+To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex, nearby`, `Cow, 312 blocks away`, `Panda, in the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. The button asks first: it reads **Let go?** after one press, and a second press lets that companion go. Pressing anything else calls it off.
 
 ## Getting hit
 

@@ -47,7 +47,7 @@ public final class CompanionMenu {
 		String name = one.name().isBlank() ? "Companion" : one.name();
 
 		if (one.dimension() != player.level().dimension()) {
-			return name + " - " + one.dimension().identifier().getPath().replace('_', ' ');
+			return name + ", in the " + one.dimension().identifier().getPath().replace('_', ' ');
 		}
 
 		long away = Math.round(Math.sqrt(one.where().distSqr(player.blockPosition())));
