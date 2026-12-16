@@ -127,12 +127,15 @@ public class Main implements ModInitializer {
 		PandoricalApi.keybinds().register(MOD_ID + ":pet", 19, "Pet Animal",
 			Petting::pet);
 		// A menu of its own, so the companions' few occasional things are together rather than
-		// scattered through the server's. Whistling is worth a button: it is occasional, and easy to
-		// forget there is a key for. Petting is not - it is a right-click on the animal, and a menu
-		// would be the slow way. Releasing is the one thing here that cannot be undone, so it is a
+		// scattered through the server's. Whistling is worth a button: it is occasional, and its key
+		// comes unbound. Petting is a right-click on most animals, but on a mount the click rides it
+		// and on a leashed one it unclips the lead, and the pet key comes unbound too: the button is
+		// the way to pet those. Releasing is the one thing here that cannot be undone, so it is a
 		// button and never a key: a menu you have to open is the right amount of deliberate for it.
 		PandoricalApi.actionMenus().suggestMenu(MOD_ID + ":companions", "Companions", java.util.List.of(
 			ActionMenuApi.Button.runs("minecraft:goat_horn", "Whistle", "companions whistle"),
+			// A bone, for a fuss: what a dog is given when it is good.
+			ActionMenuApi.Button.runs("minecraft:bone", "Pet", "companions pet"),
 			ActionMenuApi.Button.runs("minecraft:leather_horse_armor", "Unequip", "companions unequip"),
 			// Shears, for the lead cut: a lead is what holding on looks like.
 			ActionMenuApi.Button.runs("minecraft:shears", "Release", "companions release"),
