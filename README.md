@@ -61,7 +61,7 @@ These rules apply to the game's own tamed wolves, cats and parrots too: they kee
 - **Plain click with an empty hand** on any animal: pet it (below). On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the **Pet** button in the Companions menu, the pet key or the command for those.
 - **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
 - **Click with horse armour**: puts it on (see Companion armour).
-- **V** whistles. A second key pets. Both are in your controls screen under "Pandorical" and rebind like any other; the pet key may arrive unbound, so bind it there or use the command.
+- **Whistle and Pet** are buttons in the **Companions** action menu: press **J** (Pandorical's "Open action menus" key) and open **Companions**. Each also has a key, "Whistle for Companions" and "Pet Animal" in your controls screen under "Pandorical", which arrives unbound: bind it there to whistle or pet with one press.
 
 | Command | Does |
 |---|---|
