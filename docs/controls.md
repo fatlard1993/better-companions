@@ -1,0 +1,29 @@
+# Controls
+
+- **Crouch and click with an empty hand** on your own companion: wait here, or come along again. One order for every companion, a wolf included. A cow still takes a bucket, a sheep shears and a mooshroom a bowl, because the order needs an empty hand.
+- **Plain click with an empty hand** on any animal: pet it. On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the **Pet** button in the Companions menu, the pet key or the command for those.
+- **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
+- **Click with horse armour**: puts it on (see [Companion armour](armour.md)).
+- **Whistle and Pet** are buttons in the **Companions** action menu: press **J** (Pandorical's "Open action menus" key) and open **Companions**. Each also has a key, "Whistle for Companions" and "Pet Animal" in your controls screen under "Pandorical", which arrives unbound: bind it there to whistle or pet with one press.
+
+| Command | Does |
+|---|---|
+| `/companions whistle` | Calls every companion you have |
+| `/companions pet` | Pets the animal you are looking at, or the nearest within reach |
+| `/companions unequip` | Takes the armour off your nearest companion within 8 blocks |
+| `/companions release` | Asks before letting your nearest companion within 8 blocks go for good |
+| `/companions friend add <player>` | Adds a friend |
+| `/companions friend remove <name>` | Removes one |
+| `/companions friend list` | Lists yours |
+
+Unequip, Release, Add friend and Unfriend are buttons in the Companions action menu too.
+
+## Petting
+
+Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, it tips its head, hops, wags whatever tail it has, shows hearts and makes its own contented noise. Looking straight at an animal picks that one; otherwise the nearest within 4 blocks does. A sitting or lying companion stays sitting or lying through it. It has no other effect.
+
+## Releasing
+
+`/companions release`, or the Release button, asks first: it names your nearest companion, and its **[Let go]** button lets that one go. The owner, the stay order and its line in the list all go, and any armour it wore comes back to you wherever you are. Offer it the same thing again and it comes back; a wolf, cat or parrot wants what the game asks for.
+
+To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex, nearby`, `Cow, 312 blocks away`, `Panda, in the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. The button asks first: it reads **Let go?** after one press, and a second press lets that companion go. Pressing anything else calls it off.
