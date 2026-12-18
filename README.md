@@ -1,5 +1,7 @@
 # Better Companions
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/better-companions"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Sixteen more animals can be befriended, and will follow, wait and fight alongside you the way a wolf does. A companion cow is still a cow, so everything else that knows about cows keeps working with it.
 
 ## Befriending
