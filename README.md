@@ -60,7 +60,7 @@ These rules apply to the game's own tamed wolves, cats and parrots too: they kee
 ## Controls
 
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. One order for every companion, a wolf included. A cow still takes a bucket, a sheep shears and a mooshroom a bowl, because the order needs an empty hand.
-- **Plain click with an empty hand** on any animal: pet it (below). On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the **Pet** button in the Companions menu, the pet key or the command for those.
+- **Plain click with an empty hand** on any animal: pet it. On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the **Pet** button in the Companions menu, the pet key or the command for those.
 - **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
 - **Click with horse armour**: puts it on (see Companion armour).
 - **Whistle and Pet** are buttons in the **Companions** action menu: press **J** (Pandorical's "Open action menus" key) and open **Companions**. Each also has a key, "Whistle for Companions" and "Pet Animal" in your controls screen under "Pandorical", which arrives unbound: bind it there to whistle or pet with one press.
@@ -75,7 +75,7 @@ These rules apply to the game's own tamed wolves, cats and parrots too: they kee
 | `/companions friend remove <name>` | Removes one |
 | `/companions friend list` | Lists yours |
 
-Whistle, Pet, Unequip, Release, Add friend and Unfriend are also buttons in the Companions action menu.
+Unequip, Release, Add friend and Unfriend are buttons in the Companions action menu too.
 
 ## Farm animals
 
@@ -101,7 +101,7 @@ The armour is called Leather through Netherite Companion Armor, has its own icon
 
 ### Pandorical
 
-Better Companions goes on the server, and **Pandorical is required there**. It adds no new items, so a vanilla client can connect: its companions still follow, wait, fight and wear armour. Without Pandorical on the client, though, there are no whistle or pet keys (the commands still work), animals without a vanilla pose stand instead of sitting or lying down, the armour looks like horse armour and is not drawn on the animal, the riding tweaks (two riders on a mount, free look) are off, and there is no mods menu for the companion list, friends list or passive-mobs switch.
+Better Companions goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. It adds no new items, so a vanilla client can connect: its companions still follow, wait, fight and wear armour. Without Pandorical on the client, though, there are no whistle or pet keys (the commands still work), animals without a vanilla pose stand instead of sitting or lying down, the armour looks like horse armour and is not drawn on the animal, the riding tweaks (two riders on a mount, free look) are off, and there is no mods menu for the companion list, friends list or passive-mobs switch.
 
 ### Commands for ops
 
