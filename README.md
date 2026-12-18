@@ -4,6 +4,8 @@
 
 Sixteen more animals can be befriended, and will follow, wait and fight alongside you the way a wolf does. A companion cow is still a cow, so everything else that knows about cows keeps working with it.
 
+![A player standing in a meadow with a band of befriended animals at their back: a sheep, a cow, a chicken, a panda, a fox, a pig and a goat](screenshots/companions.jpg)
+
 ## Befriending
 
 **Crouch** and offer an animal the thing it already likes:
