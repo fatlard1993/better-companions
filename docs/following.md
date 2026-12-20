@@ -1,7 +1,7 @@
 # Following, waiting and fighting
 
 - **They fight for you**, whether you started it or not, and fight back when something hits them. Never against a friend (see [Friends](friends.md)).
-- **They settle in.** A waiting companion sits. After five minutes it potters about within a few blocks of where you left it and lies down now and then. It is still there when you come back. A dog or cat told to sit does the same, and stays told to sit, so it neither follows nor fights.
+- **They settle in.** A waiting companion sits. After five minutes it potters about within a few blocks of where you left it and lies down now and then. An empty cushion within those few blocks is where it would rather sit or lie: it climbs on for a while and gives it back when it gets up, and calling it or whistling gets it off at once. It is still there when you come back. A dog or cat told to sit does the same, and stays told to sit, so it neither follows nor fights.
 - **They come with you through portals and teleports.** Companions following you within 16 blocks of where you step through a portal, or of where you teleport from (any teleport: commands, teleport mods, an ender pearl thrown over 32 blocks), come out beside you at the other end. One told to wait, on a lead, riding something or carrying a rider stays behind.
 - **The whistle reaches all of them**, anywhere in the world or in another dimension. Those already within 12 blocks stay where they stand; the rest are put down nearby and walk the last stretch. One on a lead or riding something stays put. A whistle cancels a stay order.
 

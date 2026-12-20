@@ -4,11 +4,13 @@ import java.util.EnumSet;
 
 import justfatlard.better_companions.CompanionState;
 import justfatlard.better_companions.Companions;
+import justfatlard.better_companions.Cushions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
+import net.minecraft.world.entity.decoration.Cushion;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -20,6 +22,9 @@ import net.minecraft.world.phys.Vec3;
  * rather than beside it: the animal stays ordered to sit, so it still does not follow or fight, and
  * this goal outranks the game's sit-when-ordered for as long as it runs. It holds movement itself,
  * so the animal's own wandering never gets a turn to take it out of the yard.
+ *
+ * <p>An empty cushion in the yard is where it would rather sit: now and then a stroll heads for one,
+ * and it sits on that until it next gets up.
  */
 public class TamedSettleGoal extends Goal {
 
@@ -33,8 +38,12 @@ public class TamedSettleGoal extends Goal {
 
 	private static final double MIN_STROLL = 2.0;
 
+	/** One stroll in this many heads for a free cushion, when there is one. */
+	private static final int CUSHION_CHANCE = 2;
+
 	private final TamableAnimal mob;
 	private int sitting;
+	private Cushion heading;
 
 	public TamedSettleGoal(TamableAnimal mob) {
 		this.mob = mob;
@@ -51,6 +60,7 @@ public class TamedSettleGoal extends Goal {
 		boolean ordered = mob.isTame() && mob.isOrderedToSit();
 		if (!ordered) {
 			if (state.sitting()) Companions.setState(mob, state.standing());
+			Cushions.getOff(mob);
 			return false;
 		}
 		if (!state.sitting()) {
@@ -58,17 +68,29 @@ public class TamedSettleGoal extends Goal {
 			return false;
 		}
 		return mob.getNavigation() instanceof GroundPathNavigation && StayGoal.hasSettled(mob)
-			&& !mob.isPassenger() && !mob.isLeashed();
+			&& freeToMove();
 	}
 
 	@Override
 	public boolean canContinueToUse() {
-		return mob.isTame() && mob.isOrderedToSit() && !mob.isPassenger() && !mob.isLeashed();
+		return mob.isTame() && mob.isOrderedToSit() && freeToMove();
 	}
 
-	/** It has sat long enough: up, and off for a look round. */
+	/** Riding nothing but a cushion of its own choosing, and on no lead. */
+	private boolean freeToMove() {
+		return (!mob.isPassenger() || Cushions.isOn(mob)) && !mob.isLeashed();
+	}
+
+	/**
+	 * It has sat long enough: up, and off for a look round - unless it was brought back in still on
+	 * its cushion, after the chunk slept, which it carries on sitting on.
+	 */
 	@Override
 	public void start() {
+		if (Cushions.isOn(mob)) {
+			sitDown();
+			return;
+		}
 		sitting = 0;
 		mob.setInSittingPose(false);
 		wander();
@@ -76,6 +98,8 @@ public class TamedSettleGoal extends Goal {
 
 	@Override
 	public void stop() {
+		Cushions.getOff(mob);
+		heading = null;
 		mob.getNavigation().stop();
 		mob.setInSittingPose(mob.isOrderedToSit());
 	}
@@ -84,20 +108,39 @@ public class TamedSettleGoal extends Goal {
 	public void tick() {
 		if (sitting > 0) {
 			if (--sitting == 0) {
+				Cushions.getOff(mob);
 				mob.setInSittingPose(false);
 				wander();
 			}
 			return;
 		}
-		if (mob.getNavigation().isDone()) {
-			mob.setInSittingPose(true);
-			sitting = SIT_MIN_TICKS + mob.getRandom().nextInt(SIT_MAX_TICKS - SIT_MIN_TICKS);
+		if (heading != null && Cushions.canClimbOn(mob, heading)) {
+			Cushions.climbOn(mob, heading);
+			heading = null;
+			sitDown();
+			return;
 		}
+		if (mob.getNavigation().isDone()) {
+			heading = null;
+			sitDown();
+		}
+	}
+
+	private void sitDown() {
+		mob.setInSittingPose(true);
+		sitting = SIT_MIN_TICKS + mob.getRandom().nextInt(SIT_MAX_TICKS - SIT_MIN_TICKS);
 	}
 
 	/** A stroll to somewhere else in the yard: far enough from where it sits to be a move at all. */
 	private void wander() {
 		BlockPos post = Companions.stateOf(mob).post().orElse(mob.blockPosition());
+		if (mob.getRandom().nextInt(CUSHION_CHANCE) == 0) {
+			Cushion cushion = Cushions.freeNear(mob, post, LEASH).orElse(null);
+			if (cushion != null && mob.getNavigation().moveTo(cushion, SPEED)) {
+				heading = cushion;
+				return;
+			}
+		}
 		for (int attempt = 0; attempt < 16; attempt++) {
 			Vec3 spot = LandRandomPos.getPos(mob, LEASH, 3);
 			if (spot == null || spot.distanceToSqr(Vec3.atCenterOf(post)) > LEASH * LEASH) continue;

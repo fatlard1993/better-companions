@@ -213,6 +213,7 @@ public final class Whistle {
 
 	private static void recall(ServerPlayer player, Mob mob) {
 		stopWaiting(mob);
+		Cushions.getOff(mob);
 		bringCloser(player, mob);
 	}
 

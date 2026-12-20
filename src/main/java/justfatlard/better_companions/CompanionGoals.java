@@ -1,6 +1,7 @@
 package justfatlard.better_companions;
 
 import justfatlard.better_companions.goal.CompanionAttackGoal;
+import justfatlard.better_companions.goal.CushionGoal;
 import justfatlard.better_companions.goal.DefendOwnerGoal;
 import justfatlard.better_companions.goal.FollowOwnerGoal;
 import justfatlard.better_companions.goal.LieDownGoal;
@@ -62,6 +63,7 @@ public final class CompanionGoals {
 		if (mob instanceof net.minecraft.world.entity.PathfinderMob walker) {
 			mob.getGoalSelector().addGoal(SETTLED_WANDER_PRIORITY,
 				new SettledWanderGoal(walker, WANDER_SPEED));
+			mob.getGoalSelector().addGoal(LIE_DOWN_PRIORITY, new CushionGoal(walker, WANDER_SPEED));
 
 			// Anything that already knows how to fight keeps its own attack; this is for the ones
 			// with no attack damage attribute at all, which is most of them.

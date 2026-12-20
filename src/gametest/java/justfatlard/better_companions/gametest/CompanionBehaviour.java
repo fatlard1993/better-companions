@@ -1,6 +1,8 @@
 package justfatlard.better_companions.gametest;
 
+import justfatlard.better_companions.CompanionGoals;
 import justfatlard.better_companions.Companions;
+import justfatlard.better_companions.Cushions;
 import justfatlard.better_companions.TameInteraction;
 import justfatlard.better_companions.Whistle;
 import justfatlard.better_companions.goal.StayGoal;
@@ -20,6 +22,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.decoration.Cushion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -32,8 +35,9 @@ import java.util.UUID;
 
 /**
  * Petting any animal, a dog that has waited long enough getting up to potter about its spot, a
- * following dog coming along on a teleport and through a portal while a waiting one stays, and a
- * whistle that reaches the one that stayed.
+ * following dog coming along on a teleport and through a portal while a waiting one stays, a
+ * settled cow taking an empty cushion in its yard and getting off it when called, and a whistle
+ * that reaches the one that stayed.
  */
 public final class CompanionBehaviour implements FabricClientGameTest {
 
@@ -95,6 +99,46 @@ public final class CompanionBehaviour implements FabricClientGameTest {
 			check(stood, "a settled dog never got up");
 			check(furthest > 1.0, "a settled dog got up but never left the spot: " + furthest);
 			check(furthest < 8.5, "a settled dog wandered off: " + furthest);
+
+			// A settled cow takes the empty cushion in its yard, and gets off it when told to come.
+			// Its own yard, out of the dog's reach, so the dog cannot take the cushion first.
+			BlockPos pen = spawn.south(8).west(24);
+			UUID[] cowAndCushion = server.computeOnServer(s -> {
+				ServerLevel level = s.overworld();
+				for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) {
+					level.setBlockAndUpdate(pen.offset(x, -1, z), Blocks.GRASS_BLOCK.defaultBlockState());
+					for (int y = 0; y <= 2; y++) level.setBlockAndUpdate(pen.offset(x, y, z), Blocks.AIR.defaultBlockState());
+				}
+				Mob cow = spawn(level, EntityTypes.COW, pen);
+				Companions.tame(cow, connection.getServerPlayer());
+				CompanionGoals.install(cow);
+				Companions.toggleSitting(cow);
+				var state = Companions.stateOf(cow);
+				Companions.setState(cow, state.sittingAt(level.getGameTime() - StayGoal.SETTLE_TICKS - 20, pen));
+
+				Cushion cushion = EntityTypes.CUSHION.create(level, EntitySpawnReason.COMMAND);
+				BlockPos seat = pen.east(3);
+				cushion.snapTo(seat.getX() + 0.5, seat.getY(), seat.getZ() + 0.5);
+				level.addFreshEntity(cushion);
+				return new UUID[] {cow.getUUID(), cushion.getUUID()};
+			});
+			boolean seated = false;
+			for (int tick = 0; tick < 1200 && !seated; tick++) {
+				context.waitTick();
+				seated = server.computeOnServer(s -> Cushions.isOn((Mob) s.overworld().getEntity(cowAndCushion[0])));
+			}
+			check(seated, "a settled cow never took the empty cushion in its yard");
+			server.runOnServer(s -> {
+				Mob cow = (Mob) s.overworld().getEntity(cowAndCushion[0]);
+				check(cow.getVehicle().getUUID().equals(cowAndCushion[1]), "the cow sat on something else");
+				Companions.toggleSitting(cow);
+			});
+			context.waitTicks(5);
+			server.runOnServer(s -> {
+				Mob cow = (Mob) s.overworld().getEntity(cowAndCushion[0]);
+				check(!cow.isPassenger(), "a cow told to come along stayed on its cushion");
+				check(!s.overworld().getEntity(cowAndCushion[1]).isVehicle(), "the cushion was not given back");
+			});
 
 			// Through a portal: the following dog comes, the waiting one does not.
 			UUID follower = server.computeOnServer(s -> {
