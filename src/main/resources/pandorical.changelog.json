@@ -4,6 +4,11 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.0": [
+      "A horse gets better by being ridden: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.",
+      "Petting a tamed horse tells you how it is doing, from beside it or from the saddle.",
+      "Training is not passed on to foals, so breeding still matters."
+    ],
     "1.1.18": [
       "A companion left waiting long enough to settle in takes an empty cushion in its yard, sitting or lying on it for a while before getting up again."
     ],

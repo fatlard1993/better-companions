@@ -17,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
  * Making a fuss of one.
  *
  * <p>Does nothing except say so, which is the point: a companion already follows, waits and fights,
- * and none of that ever gives you a reason to touch it. This is the reason.
+ * and none of that ever gives you a reason to touch it. This is the reason. A horse says how it is
+ * coming along as well (see {@link Training}).
  *
  * <p>Picks whichever animal you are looking at, companion or not, so a pen full of them does not
  * need a gesture per animal. Looking at nothing in particular, the nearest one within arm's reach will do
@@ -107,6 +108,8 @@ public final class Petting {
 		// table somebody has to keep in step with every animal ever added; this is the noise the
 		// game already agrees a cow makes.
 		companion.playAmbientSound();
+
+		Training.report(player, companion);
 	}
 
 	/**

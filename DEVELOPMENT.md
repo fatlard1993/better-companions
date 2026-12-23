@@ -21,5 +21,9 @@ need only Pandorical, and only for the keybinds, the poses and the armour (see t
   21 shapes, six tiers each, with the cold and warm cow and cold pig and chicken variants as their own
   models. Babies have their own models and skin layouts, so their plates are generated from the game's
   baby models by `generate_baby_armor.py`.
+- **Horse training.** What a horse has learned (`Training`) is a permanent modifier on its own
+  attributes, and nothing else records it. The game works a foal out from base values, so the
+  modifier stays out of foals, and it travels in the animal's own save. `Ride` decides what counts,
+  from where the horse went; what ground and fences it remembers are not saved.
 - **Not done:** wolves could use vanilla's raised wolf armour model by adding a wolf layer to the
   horse armour equipment assets. That is one animal on a second path.

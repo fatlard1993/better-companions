@@ -18,5 +18,12 @@
  "command.better-companions-justfatlard.release.none": "No companion of yours within reach",
  "command.better-companions-justfatlard.release.ask": "Let %s go for good?",
  "command.better-companions-justfatlard.release.button": "[Let go]",
- "command.better-companions-justfatlard.release.hover": "%s will be yours no longer"
+ "command.better-companions-justfatlard.release.hover": "%s will be yours no longer",
+ "message.better-companions-justfatlard.training.speed": "%s is a little faster than before",
+ "message.better-companions-justfatlard.training.jump": "%s clears a little more than before",
+ "message.better-companions-justfatlard.training.health": "%s is a little hardier than before",
+ "message.better-companions-justfatlard.training.speed.best": "%s is as fast as a horse can be",
+ "message.better-companions-justfatlard.training.jump.best": "%s jumps as high as a horse can",
+ "message.better-companions-justfatlard.training.health.best": "%s is as hardy as a horse can be",
+ "message.better-companions-justfatlard.training.report": "%s, beside the best: speed %s%%, jump %s%%, health %s%%"
 }

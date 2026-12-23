@@ -30,11 +30,13 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. A waiting companion sits.
 - **Petting works on any animal**, yours, anyone's or nobody's.
 - **Horse armour**, in all six tiers, fits any companion.
+- **A horse gets better by being ridden**: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.
 
 ## Learn more
 
 - [Following, waiting and fighting](docs/following.md): waiting, portals and teleports, the whistle, what a companion does when it is hit, and farm animals.
 - [Controls](docs/controls.md): every click, button, key and command, petting, and releasing a companion.
+- [Training a horse](docs/training.md): what teaches a horse what, how long it takes, and what does not count.
 - [Friends](docs/friends.md): who your companions will never go for.
 - [Companion armour](docs/armour.md): putting it on, what it protects, and how it is drawn.
 - [With other mods](docs/other-mods.md): what Block Tip and Village Quests make of a companion.

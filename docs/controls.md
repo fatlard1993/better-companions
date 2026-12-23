@@ -20,7 +20,7 @@ Unequip, Release, Add friend and Unfriend are buttons in the Companions action m
 
 ## Petting
 
-Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, it tips its head, hops, wags whatever tail it has, shows hearts and makes its own contented noise. Looking straight at an animal picks that one; otherwise the nearest within 4 blocks does. A sitting or lying companion stays sitting or lying through it. It has no other effect.
+Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, it tips its head, hops, wags whatever tail it has, shows hearts and makes its own contented noise. Looking straight at an animal picks that one; otherwise the nearest within 4 blocks does. A sitting or lying companion stays sitting or lying through it. A tamed horse also tells you [how its training is going](training.md), and you can pet it from the saddle. It has no other effect.
 
 ## Releasing
 
