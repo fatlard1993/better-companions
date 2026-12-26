@@ -4,6 +4,9 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.1": [
+      "Villagers talk about the animals following you in plain words."
+    ],
     "1.2.0": [
       "A horse gets better by being ridden: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.",
       "Petting a tamed horse tells you how it is doing, from beside it or from the saddle.",
