@@ -91,70 +91,65 @@ public final class CompanionRemarks {
 
 	/** "the cow", or "the three of them" once it stops being one animal and starts being a following. */
 	private static String them(String animal, int count) {
-		return count > 2 ? "that lot behind you" : "that " + animal;
+		return count > 2 ? "those animals" : "that " + animal;
 	}
 
 	public static void register() {
 		topics("shepherd", List.of(
-			new Topic("bc_follows", 0, "You keep looking past me.", (animal, count) ->
-				node("Because there is a " + animal + " stood behind you waiting for you to move, and I have spent my whole life "
-						+ "getting animals to do that on purpose and failing.",
-					"It just started following me.",
-					then("Is that so hard?",
-						close("I have a crook, a dog and a whistle. You have apparently got whatever you have got. "
-								+ "Do not tell me what it is. I would rather think you were born with it.",
-							"I'll let you think that.")),
-					then("You can have it back.",
-						close("It is not mine and it would not come. That is rather the trouble with what you have done to it.",
+			new Topic("bc_follows", 0, "What are you looking at?", (animal, count) ->
+				node("There's a " + animal + " following you! I'm a shepherd, and mine only follow me while I'm "
+					+ "holding wheat.",
+					"It likes me.",
+					then("How do you get yours to move?",
+						close("I hold out some wheat, or I put a lead on one and pull it along. Yours comes with you anyway. "
+							+ "That must save a lot of time.",
+							"It does.")),
+					then("Would you like to have it?",
+						close("No, thank you. It's yours, and it would only want to go back to you.",
 							"Fair enough.")))),
 
-			new Topic("bc_wait", 25, "Does it bother you? " + "The following.", (animal, count) ->
-				node("It bothers me that it waits. I have watched " + them(animal, count) + " stand in one spot for an hour "
-						+ "because you told it to. Mine will not stand still while I am holding the feed.",
-					"They're patient.",
-					then("What would you do with one?",
-						close("Nothing useful, and that is what stops me asking you how. An animal that waits is an animal you can "
-								+ "leave somewhere, and everything I own is worth exactly what it is worth because it cannot be.",
-							"That's a hard way to put it."))))));
+			new Topic("bc_wait", 25, "What do you think of my animals?", (animal, count) ->
+				node("I'm impressed that they wait for you. I've seen " + them(animal, count) + " stay in one spot because you said so. "
+					+ "My sheep wander off as soon as I put the wheat away.",
+					"They're very good.",
+					then("Would you like one like that?",
+						close("I would! I could leave it in a field and find it there when I came back. I need a fence to do "
+							+ "that with mine.",
+							"Fences work too."))))));
 
 		topics("farmer", List.of(
-			new Topic("bc_pen", 0, "Something wrong?", (animal, count) ->
-				node("I have spent two seasons on that fence. Post, rail, gate, the lot. And you have walked a " + animal
-						+ " through the middle of my village without so much as a bit of string.",
-					"Sorry about the fence.",
-					then("The fence still works.",
-						close("The fence works on animals that want out. Nothing I have built has ever had to work on one that "
-								+ "wanted to be somewhere else in particular.",
-							"Hadn't thought of it like that.")),
-					then("Would you want one?",
-						close("*looks at " + them(animal, count) + " for a while* No. I would spend the whole season wondering what "
-								+ "it was thinking, and the wheat would not care for that at all.",
-							"Probably wise."))))));
+			new Topic("bc_pen", 0, "Is something wrong?", (animal, count) ->
+				node("I built a fence to keep animals out of my crops, and you've just walked a " + animal
+						+ " through the village without even a lead on it!",
+					"Sorry about that.",
+					then("It won't hurt your crops.",
+						close("I hope not! It's jumping on farmland that ruins it. Please keep to the paths, both of you.",
+							"We will.")),
+					then("Would you like one of your own?",
+						close("I don't think so. I like " + them(animal, count) + ", but I've got a whole field to look after already.",
+							"That makes sense."))))));
 
 		topics("butcher", List.of(
 			new Topic("bc_stock", 20, "You've gone quiet.", (animal, count) ->
-				node("*at the block, not working* That " + animal + " came in with you and stood where you stopped. "
-						+ "I have had a thousand through here and not one of them has ever chosen a person.",
-					"It's not stock.",
-					then("Does that change anything?",
-						close("Not for the ones in the pen. It changes what I have to be careful not to think about, "
-								+ "which is a different job and one I do not get paid for.",
-							"I'll keep it out of your way.")),
-					then("*say nothing*",
-						close("*goes back to the block after a moment* Good. That was the right amount to say about it.",
-							"*nod*"))))));
+				node("I'm a butcher, and you've brought your pet " + animal + " into my shop. I don't know what to say to it.",
+					"It's not for sale.",
+					then("Does it bother you?",
+						close("A little. I won't touch it, I promise. I only buy meat from people who come here to sell it.",
+							"Thank you.")),
+					then("It's only visiting.",
+						close("Then it's welcome. I'll keep my knife put away until you've both gone.",
+							"Thank you."))))));
 
 		justfatlard.better_companions.Main.LOGGER.info("Registered companion remarks with Village Quests");
 
 		topics("cartographer", List.of(
-			new Topic("bc_whistle", 30, "You've been watching them come and go.", (animal, count) ->
-				node("You went east this morning without " + them(animal, count) + ", and now they are here and you are here. "
-						+ "I have been trying to work out which of you did the walking.",
-					"They found their way.",
-					then("How far will they come?",
-						close("That is exactly what I want to know and exactly what nobody will tell me. I have started marking "
-								+ "where I see them and where I last saw you. The lines are not sensible.",
-							"Keep marking."))))));
+			new Topic("bc_whistle", 30, "Is something on your mind?", (animal, count) ->
+				node("I've been wondering how you travel with " + them(animal, count) + ". Do you have to wait for slow ones to "
+					+ "catch up?",
+					"They keep up with me.",
+					then("They always find me.",
+						close("That's useful! When I go a long way to draw a map, I have to leave my animals at home in a pen.",
+							"Mine come along."))))));
 	}
 
 	/**
@@ -168,7 +163,7 @@ public final class CompanionRemarks {
 				// Gone between the screen opening and the click. They can hardly
 				// talk about a thing that has wandered off.
 				if (seen == null) {
-					return DialogueRegistry.Reply.of("*looks past you again, then back* ...It has gone. Never mind.")
+					return DialogueRegistry.Reply.of("Oh, your animal has wandered off. Never mind.")
 						.walkAway("Never mind.");
 				}
 				return reply(topic.opening().build(seen.animal(), seen.count()));
