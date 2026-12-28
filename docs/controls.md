@@ -29,3 +29,7 @@ Petting works on any animal, yours, anyone's or nobody's. Your hand strokes it, 
 `/companions release`, or the Release button, asks first: it names your nearest companion, and its **[Let go]** button lets that one go. The owner, the stay order and its line in the list all go, and any armour it wore comes back to you wherever you are. Offer it the same thing again and it comes back; a wolf, cat or parrot wants what the game asks for.
 
 To let go of one that is not beside you, use the companion list: the Better Companions page of the mods menu lists everything that follows you, nearest first and this dimension first (`Rex, nearby`, `Cow, 312 blocks away`, `Panda, in the nether`). Each line has a button that releases that one, including companions asleep in unloaded chunks. The button asks first: it reads **Let go?** after one press, and a second press lets that companion go. Pressing anything else calls it off.
+
+## Riding
+
+Horses, donkeys, mules, camels, nautiluses, happy ghasts, and skeleton and zombie horses steer like a boat: left and right turn them, forward goes the way they face, and you can look anywhere as you ride. A nautilus or a happy ghast still goes up or down where you look, with forward held. A rideable dragon from [Baby Ender Dragon](https://github.com/fatlard1993/baby-ender-dragon) steers the same way, and in the air it climbs or dives where you look. A horse carries two: the second rider sits behind the first. Any other mount steers as the game has it.

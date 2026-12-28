@@ -31,6 +31,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - **Your forever companion never dies.** Choose one in the companions menu, and what would have killed it sends it to your spawn point instead, whole and waiting for you.
 - **Petting works on any animal**, yours, anyone's or nobody's.
 - **Horse armour**, in all six tiers, fits any companion.
+- **Horses steer like boats**: left and right turn them, and you can look anywhere as you ride.
 - **A horse gets better by being ridden**: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.
 
 ## Learn more
