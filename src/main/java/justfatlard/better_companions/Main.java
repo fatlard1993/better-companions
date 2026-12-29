@@ -44,6 +44,7 @@ public class Main implements ModInitializer {
 				CompanionGoals.installSettling(tamable);
 			}
 			if (entity instanceof Mob mob && Companions.hasOwner(mob)) {
+				CompanionArmor.keep(mob);
 				CompanionArmor.show(mob);
 				Roster.note(mob);
 			}

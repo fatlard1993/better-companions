@@ -101,7 +101,7 @@ public final class CompanionArmor {
 
 		mob.setItemSlot(EquipmentSlot.BODY, held.copyWithCount(1));
 		// Worn armour is the owner's property, not loot the game may decide to eat.
-		mob.setDropChance(EquipmentSlot.BODY, 1.0F);
+		mob.setGuaranteedDrop(EquipmentSlot.BODY);
 		show(mob);
 
 		if (!player.isCreative()) held.shrink(1);
@@ -111,6 +111,14 @@ public final class CompanionArmor {
 			SoundSource.NEUTRAL, 0.7F, 1.0F);
 
 		return InteractionResult.SUCCESS;
+	}
+
+	/**
+	 * Armour an earlier build put on was sure to drop only where a player had done the killing: a
+	 * chance of exactly one, which nothing else gives.
+	 */
+	public static void keep(Mob mob) {
+		if (mob.getDropChances().byEquipment(EquipmentSlot.BODY) == 1.0F && canWear(mob)) mob.setGuaranteedDrop(EquipmentSlot.BODY);
 	}
 
 	/** Take it back off. Returns whether there was anything to take. */
