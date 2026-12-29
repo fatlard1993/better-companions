@@ -122,8 +122,10 @@ public final class CompanionBehaviour implements FabricClientGameTest {
 				level.addFreshEntity(cushion);
 				return new UUID[] {cow.getUUID(), cushion.getUUID()};
 			});
+			// It lies down nearly as readily, for up to forty seconds at a time, so a minute's watch now
+			// and then saw only a cow resting. Long enough for a dozen rests, and over once it sits.
 			boolean seated = false;
-			for (int tick = 0; tick < 1200 && !seated; tick++) {
+			for (int tick = 0; tick < 6000 && !seated; tick++) {
 				context.waitTick();
 				seated = server.computeOnServer(s -> Cushions.isOn((Mob) s.overworld().getEntity(cowAndCushion[0])));
 			}
