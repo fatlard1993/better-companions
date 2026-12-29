@@ -48,7 +48,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 
 ### Pandorical
 
-Better Companions goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. It adds no new items, so a vanilla client can connect: its companions still follow, wait, fight and wear armour. Without Pandorical on the client, though, there are no whistle or pet keys (the commands still work), animals without a vanilla pose stand instead of sitting or lying down, the armour looks like horse armour and is not drawn on the animal, the riding tweaks (two riders on a mount, free look) are off, and there is no mods menu for the companion list, friends list or passive-mobs switch.
+Better Companions goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players need Pandorical on their own game as well: a server running it turns away a Java game without it. It gives them the whistle and pet keys, the sitting and lying poses, the armour drawn on the animal, the riding tweaks (two riders on a mount, free look), and the mods menu with the companion list, friends list and passive-mobs switch.
 
 ### Commands for ops
 
