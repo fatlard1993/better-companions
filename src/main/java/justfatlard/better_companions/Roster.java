@@ -6,8 +6,10 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -15,6 +17,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -43,13 +46,14 @@ public final class Roster extends SavedData {
 	 * list nobody could choose from.
 	 */
 	public record Whereabouts(UUID companion, UUID owner, ResourceKey<Level> dimension, BlockPos where,
-			String name) {
+			String name, Optional<EntityType<?>> kind) {
 		static final Codec<Whereabouts> CODEC = RecordCodecBuilder.create(instance -> instance.group(
 			UUIDUtil.CODEC.fieldOf("companion").forGetter(Whereabouts::companion),
 			UUIDUtil.CODEC.fieldOf("owner").forGetter(Whereabouts::owner),
 			Level.RESOURCE_KEY_CODEC.fieldOf("dimension").forGetter(Whereabouts::dimension),
 			BlockPos.CODEC.fieldOf("where").forGetter(Whereabouts::where),
-			Codec.STRING.optionalFieldOf("name", "").forGetter(Whereabouts::name)
+			Codec.STRING.optionalFieldOf("name", "").forGetter(Whereabouts::name),
+			BuiltInRegistries.ENTITY_TYPE.byNameCodec().lenientOptionalFieldOf("kind").forGetter(Whereabouts::kind)
 		).apply(instance, Whereabouts::new));
 	}
 
@@ -85,7 +89,7 @@ public final class Roster extends SavedData {
 
 		Roster roster = get(level.getServer());
 		roster.seen.put(entity.getUUID(), new Whereabouts(entity.getUUID(), owner, level.dimension(),
-			entity.blockPosition(), entity.getDisplayName().getString()));
+			entity.blockPosition(), entity.getDisplayName().getString(), Optional.of(entity.getType())));
 		roster.setDirty();
 	}
 

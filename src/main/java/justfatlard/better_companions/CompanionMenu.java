@@ -30,6 +30,14 @@ public final class CompanionMenu {
 	private static final int NEARBY = 16;
 
 	public static Map<String, String> of(ServerPlayer player) {
+		Map<String, String> listed = new LinkedHashMap<>();
+		for (Roster.Whereabouts one : nearestFirst(player)) {
+			listed.put(one.companion().toString(), named(one) + ", " + where(player, one));
+		}
+		return listed;
+	}
+
+	static List<Roster.Whereabouts> nearestFirst(ServerPlayer player) {
 		List<Roster.Whereabouts> mine = Roster.get(player.level().getServer()).of(player.getUUID());
 
 		// Nearest first, and this dimension before anywhere else: the one you are looking for is
@@ -38,21 +46,21 @@ public final class CompanionMenu {
 			.comparing((Roster.Whereabouts one) -> one.dimension() != player.level().dimension())
 			.thenComparingDouble(one -> one.where().distSqr(player.blockPosition())));
 
-		Map<String, String> listed = new LinkedHashMap<>();
-		for (Roster.Whereabouts one : mine) listed.put(one.companion().toString(), describe(player, one));
-		return listed;
+		return mine;
 	}
 
 	/** Where a dimension is, by its id's path: vanilla's own say "the" already, as the_nether does. */
-	private static String describe(ServerPlayer player, Roster.Whereabouts one) {
-		String name = one.name().isBlank() ? "Companion" : one.name();
-
+	static String where(ServerPlayer player, Roster.Whereabouts one) {
 		if (one.dimension() != player.level().dimension()) {
-			return name + ", in " + justfatlard.pandorical.api.WorldNames.plain(one.dimension());
+			return "in " + justfatlard.pandorical.api.WorldNames.plain(one.dimension());
 		}
 
 		long away = Math.round(Math.sqrt(one.where().distSqr(player.blockPosition())));
-		return away <= NEARBY ? name + ", nearby" : name + ", " + away + " blocks away";
+		return away <= NEARBY ? "nearby" : away + " blocks away";
+	}
+
+	static String named(Roster.Whereabouts one) {
+		return one.name().isBlank() ? "Companion" : one.name();
 	}
 
 	/**
@@ -81,6 +89,7 @@ public final class CompanionMenu {
 		Mob found = reach(player, server, one);
 		if (found == null || !Companions.release(player, found)) {
 			roster.drop(companion);
+			Forever.get(server).forget(companion);
 			return;
 		}
 

@@ -32,8 +32,11 @@ public final class CompanionTips {
 
 		if (Companions.hasOwner(mob)) {
 			String whose = Companions.isOwnedBy(mob, player)
-				? (Companions.isSitting(mob) ? "Waiting for you" : "Following you")
+				? (justfatlard.better_companions.Forever.get(player.level().getServer()).isChosen(mob) ? "Your forever companion, " : "")
+					+ (Companions.isSitting(mob) ? "waiting for you" : "following you")
 				: "Someone else's companion";
+
+			whose = Character.toUpperCase(whose.charAt(0)) + whose.substring(1);
 
 			// The offering mends a hurt companion, and a hurt one is exactly when nobody remembers
 			// which item that was.

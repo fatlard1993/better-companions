@@ -126,6 +126,7 @@ public final class Companions {
 		CompanionPoses.set(mob, CompanionPoses.Pose.STANDING);
 		mob.setTarget(null);
 		Roster.forget(mob);
+		Forever.get(owner.level().getServer()).forget(mob.getUUID());
 		return true;
 	}
 

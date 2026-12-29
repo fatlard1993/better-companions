@@ -29,6 +29,8 @@ public final class CompanionCommands {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("companions")
+			.then(Commands.literal("list")
+				.executes(context -> CompanionScreen.open(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("whistle")
 				.executes(context -> Whistle.blow(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("pet")

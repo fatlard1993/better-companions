@@ -28,6 +28,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - **They fight for you**, whether you started it or not, and fight back when something hits them. Never against a friend.
 - **They come with you through portals and teleports**, and **the whistle reaches all of them**, anywhere in the world or in another dimension.
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. A waiting companion sits.
+- **Your forever companion never dies.** Choose one in the companions menu, and what would have killed it sends it to your spawn point instead, whole and waiting for you.
 - **Petting works on any animal**, yours, anyone's or nobody's.
 - **Horse armour**, in all six tiers, fits any companion.
 - **A horse gets better by being ridden**: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.
@@ -37,6 +38,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - [Following, waiting and fighting](docs/following.md): waiting, portals and teleports, the whistle, what a companion does when it is hit, and farm animals.
 - [Controls](docs/controls.md): every click, button, key and command, petting, and releasing a companion.
 - [Training a horse](docs/training.md): what teaches a horse what, how long it takes, and what does not count.
+- [Your forever companion](docs/forever.md): the companions menu, choosing one, and what happens when it falls.
 - [Friends](docs/friends.md): who your companions will never go for.
 - [Companion armour](docs/armour.md): putting it on, what it protects, and how it is drawn.
 - [With other mods](docs/other-mods.md): what Block Tip and Village Quests make of a companion.

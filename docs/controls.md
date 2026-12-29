@@ -4,11 +4,13 @@
 - **Plain click with an empty hand** on any animal: pet it. On a mount (a horse, a nautilus, a happy ghast, anything saddled) that click rides it instead, and on an animal on your own lead it lets the lead off; use the **Pet** button in the Companions menu, the pet key or the command for those.
 - **Plain click with its offering** on a hurt companion, anyone's: two hearts back. At full health the click means what it always meant, so a pen of companions is farmed as before.
 - **Click with horse armour**: puts it on (see [Companion armour](armour.md)).
+- **Your companions** in the **Companions** action menu (press **J**) lists everyone who follows you, and is where you choose your [forever companion](forever.md).
 - **Whistle and Pet** are buttons in the **Companions** action menu: press **J** (Pandorical's "Open action menus" key) and open **Companions**. Each also has a key, "Whistle for Companions" and "Pet Animal" in your controls screen under "Pandorical", which arrives unbound: bind it there to whistle or pet with one press.
 
 | Command | Does |
 |---|---|
 | `/companions whistle` | Calls every companion you have |
+| `/companions list` | Opens the companions menu, where you [choose your forever companion](forever.md) |
 | `/companions pet` | Pets the animal you are looking at, or the nearest within reach |
 | `/companions unequip` | Takes the armour off your nearest companion within 8 blocks |
 | `/companions release` | Asks before letting your nearest companion within 8 blocks go for good |

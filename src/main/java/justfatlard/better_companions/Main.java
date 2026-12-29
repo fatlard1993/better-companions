@@ -70,6 +70,8 @@ public class Main implements ModInitializer {
 		TravelFollow.register();
 		Whistle.register();
 		Training.register();
+		Forever.register();
+		CompanionScreen.register();
 
 		CompanionArmor.dress();
 
@@ -134,6 +136,7 @@ public class Main implements ModInitializer {
 		// the way to pet those. Releasing is the one thing here that cannot be undone, so it is a
 		// button and never a key: a menu you have to open is the right amount of deliberate for it.
 		PandoricalApi.actionMenus().suggestMenu(MOD_ID + ":companions", "Companions", java.util.List.of(
+			ActionMenuApi.Button.runs("minecraft:name_tag", "Your companions", "companions list"),
 			ActionMenuApi.Button.runs("minecraft:goat_horn", "Whistle", "companions whistle"),
 			// A bone, for a fuss: what a dog is given when it is good.
 			ActionMenuApi.Button.runs("minecraft:bone", "Pet", "companions pet"),
@@ -145,6 +148,7 @@ public class Main implements ModInitializer {
 			ActionMenuApi.Button.runs("minecraft:player_head", "Add friend", "companions friend add {players}"),
 			ActionMenuApi.Button.runs("minecraft:skeleton_skull", "Unfriend", "companions friend remove {players}")));
 
+		PandoricalApi.commandHelp().describe("/companions list", "See your companions, and choose your forever companion.");
 		PandoricalApi.commandHelp().describe("/companions whistle", "Call every companion of yours to you.");
 		PandoricalApi.commandHelp().describe("/companions pet", "Make a fuss of the nearest animal.");
 		PandoricalApi.commandHelp().describe("/companions unequip", "Take the armour off the nearest companion.");
