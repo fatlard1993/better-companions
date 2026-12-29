@@ -4,6 +4,9 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.2": [
+      "A menu of your companions, where you choose one to be your forever companion: it goes to your spawn point instead of dying."
+    ],
     "1.2.1": [
       "Villagers talk about the animals following you in plain words."
     ],
