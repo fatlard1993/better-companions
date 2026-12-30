@@ -1,9 +1,12 @@
 package justfatlard.better_companions;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -20,8 +23,8 @@ import net.minecraft.world.entity.Mob;
  * question being answered here is nearly always "which one did I lose".
  *
  * <p>Letting one go has to work on an animal that is not there, which is the whole point of the
- * page. So the button wakes the chunk it is sleeping in, releases it, and answers - a pause on one
- * button press, in exchange for an answer that is true.
+ * page. So the button wakes the chunk it is sleeping in, and the animal is released once it is back.
+ * Its line leaves the page on the press; if its chunk will not wake, the line returns and says so.
  */
 public final class CompanionMenu {
 	private CompanionMenu() {}
@@ -32,6 +35,7 @@ public final class CompanionMenu {
 	public static Map<String, String> of(ServerPlayer player) {
 		Map<String, String> listed = new LinkedHashMap<>();
 		for (Roster.Whereabouts one : nearestFirst(player)) {
+			if (isGoing(one.companion())) continue;
 			listed.put(one.companion().toString(), named(one) + ", " + where(player, one));
 		}
 		return listed;
@@ -86,23 +90,63 @@ public final class CompanionMenu {
 		Roster.Whereabouts one = roster.find(companion);
 		if (one == null || !one.owner().equals(player.getUUID())) return;
 
-		Mob found = reach(player, server, one);
+		if (isGoing(companion)) return;
+
+		if (player.level().getEntityInAnyDimension(companion) instanceof Mob awake) {
+			letGo(player, companion, awake);
+			return;
+		}
+		ServerLevel level = server.getLevel(one.dimension());
+		if (level == null) {
+			letGo(player, companion, null);
+			return;
+		}
+		Waking.hold(level, one.where());
+		going.add(new Going(player.getUUID(), one, server.getTickCount() + Waking.TICKS + Waking.GRACE));
+	}
+
+	/** Pressed for, and waiting on the chunk it sleeps in until this tick. */
+	private record Going(UUID owner, Roster.Whereabouts one, int until) {}
+
+	private static final List<Going> going = new ArrayList<>();
+
+	static void register() {
+		ServerTickEvents.END_SERVER_TICK.register(server -> going.removeIf(gone -> settled(server, gone)));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> going.clear());
+	}
+
+	private static boolean isGoing(UUID companion) {
+		return going.stream().anyMatch(gone -> gone.one().companion().equals(companion));
+	}
+
+	private static boolean settled(MinecraftServer server, Going gone) {
+		// Its armour goes back to whoever let it go, so with nobody there to take it, it stays theirs.
+		ServerPlayer player = server.getPlayerList().getPlayer(gone.owner());
+		if (player == null) return true;
+
+		UUID companion = gone.one().companion();
+		Entity awake = player.level().getEntityInAnyDimension(companion);
+		ServerLevel level = server.getLevel(gone.one().dimension());
+		if (awake instanceof Mob || level == null || Waking.unpacked(level, gone.one().where())) {
+			letGo(player, companion, awake instanceof Mob mob ? mob : null);
+			return true;
+		}
+		if (server.getTickCount() < gone.until()) return false;
+
+		player.sendSystemMessage(Component.translatable(
+			"command.better-companions-justfatlard.release.unreached", named(gone.one())));
+		return true;
+	}
+
+	private static void letGo(ServerPlayer player, UUID companion, Mob found) {
+		MinecraftServer server = player.level().getServer();
 		if (found == null || !Companions.release(player, found)) {
-			roster.drop(companion);
+			Roster.get(server).drop(companion);
 			Forever.get(server).forget(companion);
 			return;
 		}
 
 		player.sendSystemMessage(Component.translatable(
 			"command.better-companions-justfatlard.release", found.getDisplayName()));
-	}
-
-	/** The animal itself: awake wherever it is, or woken where the roster left it. */
-	private static Mob reach(ServerPlayer player, MinecraftServer server, Roster.Whereabouts one) {
-		Entity awake = player.level().getEntityInAnyDimension(one.companion());
-		if (awake instanceof Mob mob) return mob;
-
-		ServerLevel level = server.getLevel(one.dimension());
-		return level == null ? null : Waking.fetch(level, one.where(), one.companion());
 	}
 }

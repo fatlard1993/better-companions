@@ -75,6 +75,7 @@ public class Main implements ModInitializer {
 		UseEntityCallback.EVENT.register(TameInteraction::onUseEntity);
 		TravelFollow.register();
 		Whistle.register();
+		CompanionMenu.register();
 		Training.register();
 		Forever.register();
 		CompanionScreen.register();
