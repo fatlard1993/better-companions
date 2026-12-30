@@ -151,6 +151,7 @@ public class Main implements ModInitializer {
 
 		PandoricalApi.commandHelp().describe("/companions list", "See your companions, and choose your forever companion.");
 		PandoricalApi.commandHelp().describe("/companions whistle", "Call every companion of yours to you.");
+		PandoricalApi.commandHelp().describe("/companions whistle <name>", "Call only the companion of that name.");
 		PandoricalApi.commandHelp().describe("/companions pet", "Make a fuss of the nearest animal.");
 		PandoricalApi.commandHelp().describe("/companions unequip", "Take the armour off the nearest companion.");
 		PandoricalApi.commandHelp().describe("/companions release",

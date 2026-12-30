@@ -26,7 +26,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 ## What a companion does
 
 - **They fight for you**, whether you started it or not, and fight back when something hits them. Never against a friend.
-- **They come with you through portals and teleports**, and **the whistle reaches all of them**, anywhere in the world or in another dimension.
+- **They come with you through portals and teleports**, and **the whistle reaches all of them**, anywhere in the world or in another dimension, or only the one you pick in the menu.
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. A waiting companion sits.
 - **Your forever companion never dies.** Choose one in the companions menu, and what would have killed it sends it to your spawn point instead, whole and waiting for you.
 - **Petting works on any animal**, yours, anyone's or nobody's.

@@ -65,9 +65,9 @@ public final class ForeverCompanion implements FabricClientGameTest {
 			System.out.println("[better-companions test] picture " + context.takeScreenshot("companions-menu"));
 			// Rex is nearest, so his is the first row's button.
 			double[] at = context.computeOnClient(client -> {
-				int left = (client.getWindow().getGuiScaledWidth() - 256) / 2, top = (client.getWindow().getGuiScaledHeight() - 234) / 2;
+				int left = (client.getWindow().getGuiScaledWidth() - 308) / 2, top = (client.getWindow().getGuiScaledHeight() - 234) / 2;
 				double scale = client.getWindow().getGuiScale();
-				return new double[] {(left + 8 + 240 - 29) * scale, (top + 44 + 13) * scale};
+				return new double[] {(left + 8 + 292 - 29) * scale, (top + 44 + 13) * scale};
 			});
 			context.getInput().setCursorPos(at[0], at[1]);
 			context.waitTicks(2);

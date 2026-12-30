@@ -32,6 +32,8 @@ import net.minecraft.world.phys.Vec3;
  * chunks are woken, and half a second later whoever woke up is collected. That half second is why
  * the count arrives just after the sound rather than with it.
  *
+ * <p>One companion can be called alone, by the same whistle, and is told of by name: come, already here, held, or silent.
+ *
  * <p>It cancels "stay". A whistle and a stay order are opposite instructions and the newer one
  * wins - being unable to recall an animal you told to wait an hour ago would make the stay order a
  * trap rather than a tool.
@@ -69,15 +71,35 @@ public final class Whistle {
 
 	private static final List<Note> ringing = new ArrayList<>();
 
+	/** What became of one companion that was called. */
+	enum Answer {
+		COMING("On its way", "coming"),
+		HERE("Already here", "here"),
+		HELD("On a lead or riding, so it stays", "held"),
+		LENT("Can't come in here", "lent"),
+		SILENT("Didn't answer", "silent");
+
+		/** How the companions menu puts it, on that companion's own line. */
+		final String words;
+		private final String key;
+
+		Answer(String words, String key) {
+			this.words = words;
+			this.key = "message.better-companions-justfatlard.whistle.one." + key;
+		}
+	}
+
 	/** A whistle that has been blown and is waiting on chunks. */
 	private static final class Call {
 		private final UUID player;
+		private final Roster.Whereabouts alone;
 		private final List<Roster.Whereabouts> asleep;
 		private int answered;
 		private int ticksLeft = Waking.TICKS;
 
-		private Call(UUID player, int answered, List<Roster.Whereabouts> asleep) {
+		private Call(UUID player, Roster.Whereabouts alone, int answered, List<Roster.Whereabouts> asleep) {
 			this.player = player;
+			this.alone = alone;
 			this.answered = answered;
 			this.asleep = asleep;
 		}
@@ -121,7 +143,17 @@ public final class Whistle {
 		}
 	}
 
+	/** Calls every companion this player has. */
 	public static int blow(ServerPlayer player) {
+		return call(player, Roster.get(player.level().getServer()).of(player.getUUID()), null);
+	}
+
+	/** Calls this one and leaves the rest as they are. */
+	static int blowFor(ServerPlayer player, Roster.Whereabouts one) {
+		return call(player, List.of(one), one);
+	}
+
+	private static int call(ServerPlayer player, List<Roster.Whereabouts> called, Roster.Whereabouts alone) {
 		if (!(player.level() instanceof ServerLevel level)) return 0;
 		MinecraftServer server = level.getServer();
 
@@ -129,31 +161,36 @@ public final class Whistle {
 
 		int answered = 0;
 		List<Roster.Whereabouts> asleep = new ArrayList<>();
-		for (Roster.Whereabouts one : Roster.get(server).of(player.getUUID())) {
+		for (Roster.Whereabouts one : called) {
 			Mob awake = find(level.getEntityInAnyDimension(one.companion()), player);
 			if (awake == null) {
 				asleep.add(one);
 			} else {
-				recall(player, awake);
+				Answer answer = recall(player, awake);
+				if (alone != null) tell(player, alone, answer);
 				answered++;
 			}
 		}
 
 		// A second whistle before the first has finished is the same whistle. The ones already
 		// awake answer it again, and the chunks being woken are left to the call that woke them.
-		if (asleep.isEmpty() || waitingOn(player)) {
-			report(player, answered);
+		boolean waking = asleep.removeIf(one -> beingWoken(player, one));
+		if (asleep.isEmpty()) {
+			if (alone == null && (answered > 0 || !waking)) report(player, answered);
 			return answered;
 		}
 
 		for (Roster.Whereabouts one : asleep) wake(server, one);
-		calls.add(new Call(player.getUUID(), answered, asleep));
+		calls.add(new Call(player.getUUID(), alone, answered, asleep));
 		return answered;
 	}
 
-	private static boolean waitingOn(ServerPlayer player) {
+	private static boolean beingWoken(ServerPlayer player, Roster.Whereabouts one) {
 		for (Call call : calls) {
-			if (call.player.equals(player.getUUID())) return true;
+			if (!call.player.equals(player.getUUID())) continue;
+			for (Roster.Whereabouts waited : call.asleep) {
+				if (waited.companion().equals(one.companion())) return true;
+			}
 		}
 		return false;
 	}
@@ -176,6 +213,7 @@ public final class Whistle {
 			ServerPlayer player = server.getPlayerList().getPlayer(call.player);
 			if (player == null) continue;
 
+			Answer answer = Answer.SILENT;
 			for (Roster.Whereabouts one : call.asleep) {
 				ServerLevel level = server.getLevel(one.dimension());
 				if (level == null) {
@@ -192,11 +230,12 @@ public final class Whistle {
 					roster.drop(one.companion());
 					continue;
 				}
-				recall(player, woken);
+				answer = recall(player, woken);
 				call.answered++;
 			}
 
-			report(player, call.answered);
+			if (call.alone == null) report(player, call.answered);
+			else tell(player, call.alone, answer);
 		}
 	}
 
@@ -211,10 +250,16 @@ public final class Whistle {
 			: Component.translatable("message.better-companions-justfatlard.whistle", answered));
 	}
 
-	private static void recall(ServerPlayer player, Mob mob) {
+	/** What became of the one that was called: over the hotbar, and on its line in the menu if that is open. */
+	private static void tell(ServerPlayer player, Roster.Whereabouts one, Answer answer) {
+		player.sendOverlayMessage(Component.translatable(answer.key, CompanionMenu.named(one)));
+		CompanionScreen.answered(player, one.companion(), answer);
+	}
+
+	private static Answer recall(ServerPlayer player, Mob mob) {
 		stopWaiting(mob);
 		Cushions.getOff(mob);
-		bringCloser(player, mob);
+		return bringCloser(player, mob);
 	}
 
 	/** Releases a stay order. */
@@ -231,13 +276,13 @@ public final class Whistle {
 	}
 
 	/** Puts a companion that is not already here down near the player. */
-	private static void bringCloser(ServerPlayer player, Mob mob) {
-		if (!(player.level() instanceof ServerLevel here)) return;
-		if (mob.isPassenger() || mob.isLeashed()) return;
-		if (justfatlard.pandorical.api.PandoricalApi.loans().onLoan(player) != null) return;
+	private static Answer bringCloser(ServerPlayer player, Mob mob) {
+		if (!(player.level() instanceof ServerLevel here)) return Answer.SILENT;
+		if (mob.isPassenger() || mob.isLeashed()) return Answer.HELD;
+		if (justfatlard.pandorical.api.PandoricalApi.loans().onLoan(player) != null) return Answer.LENT;
 
 		boolean elsewhere = mob.level() != here;
-		if (!elsewhere && mob.distanceToSqr(player) < ALREADY_HERE * ALREADY_HERE) return;
+		if (!elsewhere && mob.distanceToSqr(player) < ALREADY_HERE * ALREADY_HERE) return Answer.HERE;
 
 		Vec3 landing = Arrivals.beside(here, player, mob, ARRIVAL_SPREAD);
 		if (elsewhere) {
@@ -247,5 +292,6 @@ public final class Whistle {
 			mob.snapTo(landing.x, landing.y, landing.z);
 			mob.getNavigation().stop();
 		}
+		return Answer.COMING;
 	}
 }

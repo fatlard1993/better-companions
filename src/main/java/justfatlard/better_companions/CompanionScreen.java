@@ -21,19 +21,20 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Everyone who follows you, where they are and how they are, and which one is your forever companion. */
+/** Everyone who follows you, where they are and how they are, a whistle for each, and which one is your forever companion. */
 public final class CompanionScreen {
 	private CompanionScreen() {}
 
 	public static final String TYPE = Main.MOD_ID + ":companions";
 
-	private static final int WIDTH = 256;
+	private static final int WIDTH = 308;
 	private static final int PAD = 8;
 	private static final int INNER = WIDTH - PAD * 2;
 	private static final int LIST_Y = 44;
 	private static final int ROW = 26;
 	private static final int ROWS = 6;
 	private static final int BUTTON_W = 58;
+	private static final int WHISTLE_W = 48;
 	private static final int BAR = 8;
 	private static final int HEIGHT = LIST_Y + ROWS * ROW + 6 + 20 + PAD;
 	private static final String INK = "#FF404040";
@@ -49,7 +50,9 @@ public final class CompanionScreen {
 		screens.onAction(TYPE, "done", (player, data) -> close(player));
 		screens.onActionFallback(TYPE, (player, data) -> {
 			String pressed = data.get(ScreenApi.FALLBACK_COMPONENT_ID_KEY);
-			if (pressed != null && pressed.startsWith("choose:")) choose(player, pressed.substring("choose:".length()));
+			if (pressed == null) return;
+			if (pressed.startsWith("choose:")) choose(player, pressed.substring("choose:".length()));
+			if (pressed.startsWith("whistle:")) whistle(player, pressed.substring("whistle:".length()));
 		});
 		screens.onClose(TYPE, player -> OPEN.remove(player.getUUID()));
 	}
@@ -107,9 +110,11 @@ public final class CompanionScreen {
 		rows.add(new ComponentBuilder("icon:" + id, ComponentType.ITEM_ICON).bounds(2, y + 4, 16, 16)
 			.prop(ComponentType.PROP_ITEM_ID, egg).build());
 
-		int words = right - 24 - BUTTON_W - 4;
+		int words = right - 24 - WHISTLE_W - BUTTON_W - 8;
 		rows.add(text("name:" + id, 24, y + 4, words, INK, clip(CompanionMenu.named(one), words)).build());
 		rows.add(text("where:" + id, 24, y + 14, words, DIM, clip(about(player, one), words)).build());
+		rows.add(new ComponentBuilder("whistle:" + id, ComponentType.BUTTON).bounds(right - BUTTON_W - 4 - WHISTLE_W, y + 3, WHISTLE_W, 20)
+			.prop(ComponentType.PROP_LABEL, "Whistle").prop(ComponentType.PROP_TOOLTIP, "Call only this one to you").build());
 		rows.add(new ComponentBuilder("choose:" + id, ComponentType.BUTTON).bounds(right - BUTTON_W, y + 3, BUTTON_W, 20)
 			.props(button(one.companion().equals(forever))).build());
 	}
@@ -134,16 +139,36 @@ public final class CompanionScreen {
 	}
 
 	/** What arrives is whatever a client sent, so it counts only if it is on this player's own list. */
-	private static void choose(ServerPlayer player, String id) {
+	private static Roster.Whereabouts listed(ServerPlayer player, String id) {
 		Open open = OPEN.get(player.getUUID());
 		UUID companion;
 		try {
 			companion = UUID.fromString(id);
 		} catch (IllegalArgumentException malformed) {
-			return;
+			return null;
 		}
 		Roster.Whereabouts one = Roster.get(player.level().getServer()).find(companion);
-		if (open == null || !open.listed().contains(companion) || one == null || !one.owner().equals(player.getUUID())) return;
+		return open != null && open.listed().contains(companion) && one != null && one.owner().equals(player.getUUID()) ? one : null;
+	}
+
+	private static void whistle(ServerPlayer player, String id) {
+		Roster.Whereabouts one = listed(player, id);
+		if (one != null) Whistle.blowFor(player, one);
+	}
+
+	/** The menu covers the words over the hotbar, so the companion's own line says what became of it. */
+	static void answered(ServerPlayer player, UUID companion, Whistle.Answer answer) {
+		Open open = OPEN.get(player.getUUID());
+		if (open == null || !open.listed().contains(companion)) return;
+		PandoricalApi.screens().update(player, open.screenId(), List.of(
+			new justfatlard.pandorical.api.ComponentUpdateBuilder("where:" + companion).prop(ComponentType.PROP_TEXT, answer.words).build()));
+	}
+
+	private static void choose(ServerPlayer player, String id) {
+		Roster.Whereabouts one = listed(player, id);
+		if (one == null) return;
+		Open open = OPEN.get(player.getUUID());
+		UUID companion = one.companion();
 
 		Component lent = PandoricalApi.loans().onLoan(player);
 		if (lent != null) {

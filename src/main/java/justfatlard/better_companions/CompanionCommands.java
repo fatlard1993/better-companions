@@ -2,6 +2,7 @@ package justfatlard.better_companions;
 
 import com.mojang.brigadier.CommandDispatcher;
 import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import java.util.Collection;
 import java.util.UUID;
 import java.util.List;
@@ -32,7 +33,18 @@ public final class CompanionCommands {
 			.then(Commands.literal("list")
 				.executes(context -> CompanionScreen.open(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("whistle")
-				.executes(context -> Whistle.blow(context.getSource().getPlayerOrException())))
+				.executes(context -> Whistle.blow(context.getSource().getPlayerOrException()))
+				.then(Commands.argument("name", StringArgument.greedyString())
+					.suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+						if (context.getSource().entity() instanceof ServerPlayer player) {
+							for (Roster.Whereabouts one : CompanionMenu.nearestFirst(player)) {
+								String name = CompanionMenu.named(one);
+								if (name.toLowerCase(java.util.Locale.ROOT).startsWith(builder.getRemainingLowerCase())) builder.suggest(name);
+							}
+						}
+						return builder.buildFuture();
+					}))
+					.executes(context -> whistleFor(context.getSource().getPlayerOrException(), StringArgument.getString(context, "name")))))
 			.then(Commands.literal("pet")
 				.executes(context -> Petting.pet(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("unequip")
@@ -57,6 +69,18 @@ public final class CompanionCommands {
 				.then(Commands.literal("all")
 					.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 					.executes(context -> befriendAll(context.getSource())))));
+	}
+
+	/** Calls the companion of this name; of two that share it, the nearer. */
+	private static int whistleFor(ServerPlayer player, String name) {
+		for (Roster.Whereabouts one : CompanionMenu.nearestFirst(player)) {
+			if (CompanionMenu.named(one).equalsIgnoreCase(name.strip())) {
+				Whistle.blowFor(player, one);
+				return 1;
+			}
+		}
+		player.sendSystemMessage(Component.translatable("command.better-companions-justfatlard.whistle.unknown", name));
+		return 0;
 	}
 
 	/**
