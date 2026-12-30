@@ -207,7 +207,7 @@ public final class Whistle {
 		Roster roster = Roster.get(server);
 		for (int index = calls.size() - 1; index >= 0; index--) {
 			Call call = calls.get(index);
-			if (--call.ticksLeft > 0) continue;
+			if (--call.ticksLeft > 0 || call.ticksLeft > -Waking.GRACE && stillUnpacking(server, call)) continue;
 
 			calls.remove(index);
 			ServerPlayer player = server.getPlayerList().getPlayer(call.player);
@@ -222,8 +222,7 @@ public final class Whistle {
 				}
 				// A chunk that did not wake in time is not an answer either way, so the line stays
 				// and the next whistle asks again.
-				if (!Waking.awake(level, one.where())) continue;
-				Waking.settle(level, one.where());
+				if (!Waking.unpacked(level, one.where())) continue;
 
 				Mob woken = find(level.getEntity(one.companion()), player);
 				if (woken == null) {
@@ -237,6 +236,14 @@ public final class Whistle {
 			if (call.alone == null) report(player, call.answered);
 			else tell(player, call.alone, answer);
 		}
+	}
+
+	private static boolean stillUnpacking(MinecraftServer server, Call call) {
+		for (Roster.Whereabouts one : call.asleep) {
+			ServerLevel level = server.getLevel(one.dimension());
+			if (level != null && !Waking.unpacked(level, one.where())) return true;
+		}
+		return false;
 	}
 
 	/** This player's own living companion, or null if that is not what turned up. */

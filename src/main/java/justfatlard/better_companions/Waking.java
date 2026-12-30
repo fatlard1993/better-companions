@@ -17,13 +17,16 @@ import net.minecraft.world.level.ChunkPos;
  *
  * <p>Awake is not the same as unpacked. A chunk reaches the world a tick or more before the animals
  * in it do, and asking in between is how a companion that is perfectly fine gets written off as
- * gone - which is why {@link #settle} exists and why nothing here concludes anything without it.
+ * gone - which is why {@link #unpacked} and {@link #settle} exist and why nothing here concludes anything without one.
  */
 public final class Waking {
 	private Waking() {}
 
 	/** How long a woken chunk is given to hand its animals over. */
 	public static final int TICKS = 10;
+
+	/** How much longer a slow one is given before it counts as no answer. */
+	public static final int GRACE = 30;
 
 	/**
 	 * The hold put on a sleeping companion's chunk. The same shape as the one an ender pearl uses
@@ -32,7 +35,7 @@ public final class Waking {
 	 * than the forced-chunk flag: a server that stops in between must not come back still holding
 	 * a chunk somebody whistled at once.
 	 */
-	private static final TicketType HOLD = new TicketType(TICKS + 10L,
+	private static final TicketType HOLD = new TicketType(TICKS + GRACE + 2L,
 		TicketType.FLAG_LOADING | TicketType.FLAG_SIMULATION | TicketType.FLAG_KEEP_DIMENSION_ACTIVE);
 
 	/** Ask for a chunk back, without waiting for it. */
@@ -44,6 +47,11 @@ public final class Waking {
 	public static boolean awake(ServerLevel level, BlockPos where) {
 		ChunkPos chunk = chunkOf(where);
 		return level.getChunkSource().getChunkNow(chunk.x(), chunk.z()) != null;
+	}
+
+	/** Whether the chunk is back and its animals with it, so a miss means what it says. Never waits. */
+	public static boolean unpacked(ServerLevel level, BlockPos where) {
+		return awake(level, where) && level.areEntitiesLoaded(chunkOf(where).pack());
 	}
 
 	/** Let a chunk that is back finish handing its animals over, so a miss means what it says. */

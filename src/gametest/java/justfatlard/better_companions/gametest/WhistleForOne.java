@@ -78,30 +78,10 @@ public final class WhistleForOne implements FabricClientGameTest {
 			});
 			context.setScreen(() -> null);
 
-			BlockPos far = new BlockPos(0, 70, 0);
-			// Land that is open when she arrives, as a portal's is: put down in land that is not there, nobody hears that she came.
-			server.waitFor(s -> {
-				Waking.hold(s.getLevel(Level.NETHER), far);
-				return Waking.awake(s.getLevel(Level.NETHER), far);
-			});
+			// Through a portal the land is open when she arrives; sent by a command it need not be, and then nothing says that she came.
+			fromTheNether(server, connection, pets[2], new BlockPos(0, 70, 0), true);
+			fromTheNether(server, connection, pets[2], new BlockPos(1600, 70, 0), false);
 			server.runOnServer(s -> {
-				ServerLevel nether = s.getLevel(Level.NETHER);
-				for (int y = 70; y <= 71; y++) nether.setBlockAndUpdate(new BlockPos(0, y, 0), Blocks.AIR.defaultBlockState());
-				Entity gone = s.overworld().getEntity(pets[2]).teleport(new TeleportTransition(nether, new Vec3(0.5, 70, 0.5), Vec3.ZERO, 0, 0,
-					TeleportTransition.DO_NOTHING));
-				gone.setNoGravity(true);
-			});
-			server.waitFor(s -> {
-				Waking.hold(s.getLevel(Level.NETHER), far);
-				return s.getLevel(Level.NETHER).getEntity(pets[2]) != null;
-			});
-			server.waitFor(s -> s.getLevel(Level.NETHER).getEntity(pets[2]) == null);
-			String known = server.computeOnServer(s -> Roster.get(s).of(connection.getServerPlayer().getUUID()).toString());
-			server.runCommand("execute as @p run companions whistle sandy");
-			context.waitTicks(40);
-			server.runOnServer(s -> {
-				Entity sandy = s.overworld().getEntity(pets[2]);
-				check(sandy != null && sandy.distanceTo(connection.getServerPlayer()) < 16, "whistled for by name, Sandy did not come out of the nether: " + sandy + ", known were " + known);
 				stayed(s.overworld(), pets[1], start.east(26), "Fern");
 
 				Entity cart = EntityTypes.MINECART.create(s.overworld(), EntitySpawnReason.COMMAND);
@@ -122,6 +102,33 @@ public final class WhistleForOne implements FabricClientGameTest {
 			server.runOnServer(s -> check(s.overworld().getEntity(pets[1]).isPassenger(), "a whistle took Fern out of the minecart"));
 		}
 		System.out.println("[better-companions test] PASSED WhistleForOne");
+	}
+
+	private static void fromTheNether(TestServerContext server, TestServerConnection connection, UUID sandy, BlockPos far, boolean open) {
+		// Made beforehand either way: making new land takes longer than a whistle waits.
+		server.waitFor(s -> {
+			Waking.hold(s.getLevel(Level.NETHER), far);
+			return Waking.unpacked(s.getLevel(Level.NETHER), far);
+		});
+		if (!open) server.waitFor(s -> !Waking.awake(s.getLevel(Level.NETHER), far));
+		server.runOnServer(s -> {
+			ServerLevel nether = s.getLevel(Level.NETHER);
+			check(open || !Waking.awake(nether, far), "the land she is sent to is open already");
+			Entity gone = s.overworld().getEntity(sandy).teleport(new TeleportTransition(nether, Vec3.atBottomCenterOf(far), Vec3.ZERO, 0, 0,
+				TeleportTransition.DO_NOTHING));
+			gone.setNoGravity(true);
+			check(open == (nether.getEntity(sandy) != null), "land open " + open + ", and she is there: " + nether.getEntity(sandy));
+		});
+		server.waitFor(s -> s.getLevel(Level.NETHER).getEntity(sandy) == null);
+		String known = server.computeOnServer(s -> Roster.get(s).of(connection.getServerPlayer().getUUID()).toString());
+		server.runCommand("execute as @p run companions whistle sandy");
+		long asked = System.nanoTime();
+		server.waitFor(s -> s.overworld().getEntity(sandy) != null || System.nanoTime() - asked > 10_000_000_000L);
+		server.runOnServer(s -> {
+			Entity back = s.overworld().getEntity(sandy);
+			check(back != null && back.distanceTo(connection.getServerPlayer()) < 16, "whistled for by name from land that was "
+				+ (open ? "open" : "closed") + " when she came, Sandy did not come out of the nether: " + back + ", known were " + known);
+		});
 	}
 
 	private static void stayed(ServerLevel level, UUID who, BlockPos at, String name) {

@@ -2,6 +2,7 @@ package justfatlard.better_companions;
 
 import java.util.Objects;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -53,6 +54,10 @@ public class Main implements ModInitializer {
 		// Where each companion is when the server stops thinking about it, so a whistle knows which
 		// chunk to wake. Everything else the mod does needs the animal in hand; this is the one
 		// question asked about animals that are not.
+		// One put down in land that is not open is in no list yet, so ENTITY_LOAD says nothing of it until somebody goes there.
+		ServerEntityLevelChangeEvents.AFTER_ENTITY_CHANGE_LEVEL.register((left, arrived, origin, destination) -> {
+			if (arrived instanceof Mob mob && Companions.hasOwner(mob)) Roster.note(mob);
+		});
 		ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
 			if (!(entity instanceof Mob mob)) return;
 			if (Companions.hasOwner(mob)) Roster.noteOrForget(mob);
