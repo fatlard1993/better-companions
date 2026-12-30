@@ -139,6 +139,8 @@ public final class CompanionMenu {
 	}
 
 	private static void letGo(ServerPlayer player, UUID companion, Mob found) {
+		if (found != null && Companions.isOwnedBy(found, player) && !CompanionArmor.worn(found).isEmpty()
+			&& CompanionCommands.armourWouldBeLost(player)) return;
 		MinecraftServer server = player.level().getServer();
 		if (found == null || !Companions.release(player, found)) {
 			Roster.get(server).drop(companion);

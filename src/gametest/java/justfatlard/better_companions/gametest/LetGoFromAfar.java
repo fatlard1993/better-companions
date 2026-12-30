@@ -25,9 +25,11 @@ import net.minecraft.world.level.block.Blocks;
 
 import java.util.UUID;
 
-/** Letting go of one asleep in another dimension frees it and gives its armour back, and the server never stops to wait for its land. */
+/** Letting go of one asleep in another dimension frees it and gives its armour back, and the server never stops to wait for its land. In an arena, one wearing armour is kept. */
 public final class LetGoFromAfar implements FabricClientGameTest {
 	private static final BlockPos FAR = new BlockPos(0, 70, 0);
+
+	private static boolean lent;
 
 	@Override
 	public void runTest(ClientGameTestContext context) {
@@ -76,8 +78,40 @@ public final class LetGoFromAfar implements FabricClientGameTest {
 				check(wolf != null && !wolf.isTame() && Companions.ownerOf(wolf) == null, "let go, and she is still somebody's: " + wolf);
 				check(wolf.getItemBySlot(EquipmentSlot.BODY).isEmpty(), "she kept a copy of her armour");
 			});
+
+			server.runOnServer(s -> {
+				ServerPlayer player = connection.getServerPlayer();
+				PandoricalApi.loans().register(who -> lent ? Component.literal("playing in an arena") : null);
+				Wolf dressed = beside(player);
+				dressed.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.WOLF_ARMOR));
+				Wolf bare = beside(player);
+				lent = true;
+				try {
+					CompanionMenu.dismiss(player, dressed.getUUID().toString());
+					check(Companions.isOwnedBy(dressed, player), "in an arena, the page let go of one that was wearing armour");
+					s.getCommands().performPrefixedCommand(player.createCommandSourceStack(), "companions release " + dressed.getUUID());
+					check(Companions.isOwnedBy(dressed, player), "in an arena, the command let go of one that was wearing armour");
+					check(dressed.getItemBySlot(EquipmentSlot.BODY).is(Items.WOLF_ARMOR), "refused, and it lost its armour");
+					check(CompanionMenu.of(player).containsKey(dressed.getUUID().toString()), "refused, and it left the page");
+					CompanionMenu.dismiss(player, bare.getUUID().toString());
+					check(!Companions.isOwnedBy(bare, player), "in an arena, one with no armour to lose was not let go");
+				} finally {
+					lent = false;
+				}
+				CompanionMenu.dismiss(player, dressed.getUUID().toString());
+				check(!Companions.isOwnedBy(dressed, player), "out of the arena, it was still not let go");
+			});
 		}
 		System.out.println("[better-companions test] PASSED LetGoFromAfar");
+	}
+
+	private static Wolf beside(ServerPlayer player) {
+		Wolf wolf = EntityTypes.WOLF.create(player.level(), EntitySpawnReason.COMMAND);
+		wolf.snapTo(player.getX() + 2, player.getY(), player.getZ());
+		wolf.setNoAi(true);
+		player.level().addFreshEntity(wolf);
+		Companions.tame(wolf, player);
+		return wolf;
 	}
 
 	private static void opened(TestServerContext server) {

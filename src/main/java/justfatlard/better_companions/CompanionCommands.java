@@ -119,13 +119,7 @@ public final class CompanionCommands {
 	 * have meant taking one of those away.
 	 */
 	private static int unequipNearby(ServerPlayer player) {
-		// What they carry is lent, and goes back when the loan ends: armour put in it would go with it.
-		Component lent = justfatlard.pandorical.api.PandoricalApi.loans().onLoan(player);
-		if (lent != null) {
-			player.sendSystemMessage(Component.translatableWithFallback("command.better-companions-justfatlard.unequip.on_loan",
-				"Not while %s: the armour would be lost with what you are carrying.", lent));
-			return 0;
-		}
+		if (armourWouldBeLost(player)) return 0;
 		var nearby = nearest(player, mob -> !CompanionArmor.worn(mob).isEmpty());
 
 		if (nearby.isEmpty() || !CompanionArmor.unequip(player, nearby.getFirst())) {
@@ -136,6 +130,15 @@ public final class CompanionCommands {
 		player.sendSystemMessage(Component.translatable("command.better-companions-justfatlard.unequip",
 			nearby.getFirst().getDisplayName()));
 		return 1;
+	}
+
+	/** What they carry is lent, and goes back when the loan ends: armour put in it would go with it. Says so when it is. */
+	static boolean armourWouldBeLost(ServerPlayer player) {
+		Component lent = justfatlard.pandorical.api.PandoricalApi.loans().onLoan(player);
+		if (lent == null) return false;
+		player.sendSystemMessage(Component.translatableWithFallback("command.better-companions-justfatlard.unequip.on_loan",
+			"Not while %s: the armour would be lost with what you are carrying.", lent));
+		return true;
 	}
 
 	/** This player's own companions within reach, nearest first: what "the one I mean" means. */
@@ -191,6 +194,7 @@ public final class CompanionCommands {
 		}
 
 		Mob letting = nearby.getFirst();
+		if (!CompanionArmor.worn(letting).isEmpty() && armourWouldBeLost(player)) return 0;
 		Component named = letting.getDisplayName();
 		if (!Companions.release(player, letting)) return 0;
 
