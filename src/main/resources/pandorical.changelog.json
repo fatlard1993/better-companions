@@ -4,6 +4,14 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.3": [
+      "Armour on a companion is left behind when it dies, whatever killed it.",
+      "A companion bee lives through its sting.",
+      "The companions menu has a whistle beside each companion, which calls only that one.",
+      "A whistle finds a companion that was sent somewhere nobody was, and never holds the server up looking.",
+      "Letting go of a companion asleep far away no longer holds the server up.",
+      "A companion wearing armour can't be let go inside an arena, where the armour would be lost."
+    ],
     "1.2.2": [
       "A menu of your companions, where you choose one to be your forever companion: it goes to your spawn point instead of dying."
     ],
