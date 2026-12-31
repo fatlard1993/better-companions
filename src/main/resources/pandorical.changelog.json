@@ -4,6 +4,10 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.4": [
+      "Any mob can wear a flower crown: a button beside each of your companions, and one in the Companions menu for whatever you are looking at.",
+      "Your only companion is your forever companion until you say otherwise, and pressing Forever again ends it."
+    ],
     "1.2.3": [
       "Armour on a companion is left behind when it dies, whatever killed it.",
       "A companion bee lives through its sting.",
