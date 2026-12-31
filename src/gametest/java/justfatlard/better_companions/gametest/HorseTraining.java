@@ -81,6 +81,7 @@ public final class HorseTraining implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		if (!Smoke.full()) return;
 		this.context = context;
+		failures.clear();
 		TestWorldSave save;
 		UUID kept;
 		double[] before;
@@ -142,7 +143,6 @@ public final class HorseTraining implements FabricClientGameTest {
 	}
 
 	private <T> T section(String name, Section<T> body) {
-		long began = System.nanoTime();
 		try {
 			return body.run();
 		} catch (RuntimeException | AssertionError broken) {
@@ -151,7 +151,6 @@ public final class HorseTraining implements FabricClientGameTest {
 			return null;
 		} finally {
 			letGo();
-			System.out.printf("[better-companions test] %s took %d s%n", name, (System.nanoTime() - began) / 1_000_000_000);
 		}
 	}
 
@@ -589,10 +588,12 @@ public final class HorseTraining implements FabricClientGameTest {
 		return took;
 	}
 
+	/** A long ride is looked at every few ticks, since a wait of more than one can be hurried; a leap has to be timed to the tick. */
 	private int waitFor(UUID id, Predicate<Horse> until, int most) {
-		for (int tick = 0; tick < most; tick++) {
+		int apart = most >= 600 ? 5 : 1;
+		for (int tick = 0; tick < most; tick += apart) {
 			if (server.computeOnServer(s -> until.test(horse(s, id)))) return tick;
-			context.waitTick();
+			context.waitTicks(apart);
 		}
 		return most;
 	}
