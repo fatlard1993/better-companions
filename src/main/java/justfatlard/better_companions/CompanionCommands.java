@@ -47,6 +47,8 @@ public final class CompanionCommands {
 					.executes(context -> whistleFor(context.getSource().getPlayerOrException(), StringArgument.getString(context, "name")))))
 			.then(Commands.literal("pet")
 				.executes(context -> Petting.pet(context.getSource().getPlayerOrException())))
+			.then(Commands.literal("crown")
+				.executes(context -> Crown.toggle(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("unequip")
 				.executes(context -> unequipNearby(context.getSource().getPlayerOrException())))
 			.then(Commands.literal("release")

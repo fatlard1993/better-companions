@@ -44,6 +44,7 @@ public class Main implements ModInitializer {
 			if (entity instanceof net.minecraft.world.entity.TamableAnimal tamable) {
 				CompanionGoals.installSettling(tamable);
 			}
+			if (entity instanceof Mob mob) Crown.show(mob);
 			if (entity instanceof Mob mob && Companions.hasOwner(mob)) {
 				CompanionArmor.keep(mob);
 				CompanionArmor.show(mob);
@@ -78,6 +79,7 @@ public class Main implements ModInitializer {
 		CompanionMenu.register();
 		Training.register();
 		Forever.register();
+		Crown.register();
 		CompanionScreen.register();
 
 		CompanionArmor.dress();
@@ -147,6 +149,7 @@ public class Main implements ModInitializer {
 			ActionMenuApi.Button.runs("minecraft:goat_horn", "Whistle", "companions whistle"),
 			// A bone, for a fuss: what a dog is given when it is good.
 			ActionMenuApi.Button.runs("minecraft:bone", "Pet", "companions pet"),
+			ActionMenuApi.Button.runs("minecraft:golden_dandelion", "Flower crown", "companions crown"),
 			ActionMenuApi.Button.runs("minecraft:leather_horse_armor", "Unequip", "companions unequip"),
 			// Shears, for the lead cut: a lead is what holding on looks like.
 			ActionMenuApi.Button.runs("minecraft:shears", "Release", "companions release"),
@@ -159,6 +162,7 @@ public class Main implements ModInitializer {
 		PandoricalApi.commandHelp().describe("/companions whistle", "Call every companion of yours to you.");
 		PandoricalApi.commandHelp().describe("/companions whistle <name>", "Call only the companion of that name.");
 		PandoricalApi.commandHelp().describe("/companions pet", "Make a fuss of the nearest animal.");
+		PandoricalApi.commandHelp().describe("/companions crown", "Put a flower crown on the mob you are looking at, or take it off.");
 		PandoricalApi.commandHelp().describe("/companions unequip", "Take the armour off the nearest companion.");
 		PandoricalApi.commandHelp().describe("/companions release",
 			"Asks before letting the nearest companion go; the mods menu lists the rest.");

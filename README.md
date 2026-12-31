@@ -30,6 +30,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. A waiting companion sits.
 - **Your forever companion never dies.** Choose one in the companions menu, and what would have killed it sends it to your spawn point instead, whole and waiting for you.
 - **Petting works on any animal**, yours, anyone's or nobody's.
+- **A flower crown** for any mob you like, yours or wild, on or off as you choose.
 - **Horse armour**, in all six tiers, fits any companion.
 - **Horses steer like boats**: left and right turn them, and you can look anywhere as you ride.
 - **A horse gets better by being ridden**: long gallops make it faster, clearing fences makes it jump higher, and miles together make it hardier, up to the best horse the game can roll.
@@ -48,7 +49,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 
 ### Pandorical
 
-Better Companions goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players need Pandorical on their own game as well: a server running it turns away a Java game without it. It gives them the whistle and pet keys, the sitting and lying poses, the armour drawn on the animal, the riding tweaks (two riders on a mount, free look), and the mods menu with the companion list, friends list and passive-mobs switch.
+Better Companions goes on the server with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there**. Players need Pandorical on their own game as well: a server running it turns away a Java game without it. It gives them the whistle and pet keys, the sitting and lying poses, the armour and flower crowns drawn on the animal, the riding tweaks (two riders on a mount, free look), and the mods menu with the companion list, friends list and passive-mobs switch.
 
 ### Commands for ops
 

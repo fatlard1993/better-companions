@@ -21,7 +21,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-/** Everyone who follows you, where they are and how they are, a whistle for each, and which one is your forever companion. */
+/** Everyone who follows you, where they are and how they are, a flower crown and a whistle for each, and which one is your forever companion. */
 public final class CompanionScreen {
 	private CompanionScreen() {}
 
@@ -35,6 +35,7 @@ public final class CompanionScreen {
 	private static final int ROWS = 6;
 	private static final int BUTTON_W = 58;
 	private static final int WHISTLE_W = 48;
+	private static final int CROWN_W = 20;
 	private static final int BAR = 8;
 	private static final int HEIGHT = LIST_Y + ROWS * ROW + 6 + 20 + PAD;
 	private static final String INK = "#FF404040";
@@ -52,6 +53,7 @@ public final class CompanionScreen {
 			String pressed = data.get(ScreenApi.FALLBACK_COMPONENT_ID_KEY);
 			if (pressed == null) return;
 			if (pressed.startsWith("choose:")) choose(player, pressed.substring("choose:".length()));
+			if (pressed.startsWith("crown:")) crown(player, pressed.substring("crown:".length()));
 			if (pressed.startsWith("whistle:")) whistle(player, pressed.substring("whistle:".length()));
 		});
 		screens.onClose(TYPE, player -> OPEN.remove(player.getUUID()));
@@ -110,9 +112,11 @@ public final class CompanionScreen {
 		rows.add(new ComponentBuilder("icon:" + id, ComponentType.ITEM_ICON).bounds(2, y + 4, 16, 16)
 			.prop(ComponentType.PROP_ITEM_ID, egg).build());
 
-		int words = right - 24 - WHISTLE_W - BUTTON_W - 8;
+		int words = right - 24 - CROWN_W - WHISTLE_W - BUTTON_W - 12;
 		rows.add(text("name:" + id, 24, y + 4, words, INK, clip(CompanionMenu.named(one), words)).build());
 		rows.add(text("where:" + id, 24, y + 14, words, DIM, clip(about(player, one), words)).build());
+		rows.add(new ComponentBuilder("crown:" + id, ComponentType.BUTTON).bounds(right - BUTTON_W - 4 - WHISTLE_W - 4 - CROWN_W, y + 3, CROWN_W, 20)
+			.props(crownButton(awake(player, one.companion()))).build());
 		rows.add(new ComponentBuilder("whistle:" + id, ComponentType.BUTTON).bounds(right - BUTTON_W - 4 - WHISTLE_W, y + 3, WHISTLE_W, 20)
 			.prop(ComponentType.PROP_LABEL, "Whistle").prop(ComponentType.PROP_TOOLTIP, "Call only this one to you").build());
 		rows.add(new ComponentBuilder("choose:" + id, ComponentType.BUTTON).bounds(right - BUTTON_W, y + 3, BUTTON_W, 20)
@@ -123,6 +127,19 @@ public final class CompanionScreen {
 		return Map.of(ComponentType.PROP_LABEL, chosen ? "Forever" : "Choose",
 			ComponentType.PROP_ENABLED, String.valueOf(!chosen),
 			ComponentType.PROP_TOOLTIP, chosen ? "Goes to your spawn point instead of dying" : "Make this one your forever companion");
+	}
+
+	private static Mob awake(ServerPlayer player, UUID companion) {
+		return player.level().getEntityInAnyDimension(companion) instanceof Mob mob && mob.isAlive() ? mob : null;
+	}
+
+	/** Held in while it wears one. One asleep in a far chunk is not there to be dressed. */
+	private static Map<String, String> crownButton(Mob mob) {
+		boolean on = mob != null && Crown.wears(mob);
+		return Map.of(ComponentType.PROP_ICON, Main.MOD_ID + ":flower_crown",
+			ComponentType.PROP_ENABLED, String.valueOf(mob != null),
+			ComponentType.PROP_STYLE, on ? "pressed" : "default",
+			ComponentType.PROP_TOOLTIP, mob == null ? "Whistle for it first, to give it a flower crown" : on ? "Take off its flower crown" : "Put a flower crown on it");
 	}
 
 	/** Its kind when a name hides it, its health when it is awake to have any, and where it is. */
@@ -149,6 +166,16 @@ public final class CompanionScreen {
 		}
 		Roster.Whereabouts one = Roster.get(player.level().getServer()).find(companion);
 		return open != null && open.listed().contains(companion) && one != null && one.owner().equals(player.getUUID()) ? one : null;
+	}
+
+	private static void crown(ServerPlayer player, String id) {
+		Roster.Whereabouts one = listed(player, id);
+		if (one == null) return;
+		Mob mob = awake(player, one.companion());
+		if (mob != null && Companions.isOwnedBy(mob, player)) Crown.set(mob, !Crown.wears(mob));
+		justfatlard.pandorical.api.ComponentUpdateBuilder update = new justfatlard.pandorical.api.ComponentUpdateBuilder("crown:" + one.companion());
+		crownButton(mob).forEach(update::prop);
+		PandoricalApi.screens().update(player, OPEN.get(player.getUUID()).screenId(), List.of(update.build()));
 	}
 
 	private static void whistle(ServerPlayer player, String id) {
