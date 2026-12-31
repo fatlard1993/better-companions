@@ -125,8 +125,8 @@ public final class CompanionScreen {
 
 	private static Map<String, String> button(boolean chosen) {
 		return Map.of(ComponentType.PROP_LABEL, chosen ? "Forever" : "Choose",
-			ComponentType.PROP_ENABLED, String.valueOf(!chosen),
-			ComponentType.PROP_TOOLTIP, chosen ? "Goes to your spawn point instead of dying" : "Make this one your forever companion");
+			ComponentType.PROP_STYLE, chosen ? "pressed" : "default",
+			ComponentType.PROP_TOOLTIP, chosen ? "Goes to your spawn point instead of dying. Press to end that; it stays your companion" : "Make this one your forever companion");
 	}
 
 	private static Mob awake(ServerPlayer player, UUID companion) {
@@ -202,12 +202,14 @@ public final class CompanionScreen {
 			player.sendSystemMessage(Component.translatable("message.better-companions-justfatlard.forever.on_loan", lent));
 			return;
 		}
-		Forever.get(player.level().getServer()).choose(player, companion);
+		Forever forever = Forever.get(player.level().getServer());
+		if (companion.equals(forever.of(player.getUUID()))) forever.dismiss(player);
+		else forever.choose(player, companion);
 		List<ComponentUpdate> updates = new ArrayList<>();
 		for (UUID listed : open.listed()) {
 			justfatlard.pandorical.api.ComponentUpdateBuilder update =
 				new justfatlard.pandorical.api.ComponentUpdateBuilder("choose:" + listed);
-			button(listed.equals(companion)).forEach(update::prop);
+			button(listed.equals(forever.of(player.getUUID()))).forEach(update::prop);
 			updates.add(update.build());
 		}
 		PandoricalApi.screens().update(player, open.screenId(), updates);

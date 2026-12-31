@@ -2,7 +2,7 @@
 
 Open **Companions** in the action menu (press **J**) and pick **Your companions**, or type `/companions list`. The menu shows everyone who follows you: their name and kind, whether they are hurt, and where they are, asleep in a far chunk or another dimension included. Your forever companion comes first, then the nearest. **Whistle** beside one calls only that one to you, and the button with a crown on it gives it a [flower crown](controls.md#flower-crowns).
 
-Press **Choose** beside one to make it your forever companion. You have one at a time. Choosing another is free, and the last one can die again like any other.
+Your only companion is your forever companion without being asked, and stays it when you tame another. Press **Choose** beside another to make that one it instead. You have one at a time. Choosing another is free, and the last one can die again like any other. Press **Forever** to have none at all: it stays your companion, and is not made your forever one again unless you choose it.
 
 ## When it falls
 

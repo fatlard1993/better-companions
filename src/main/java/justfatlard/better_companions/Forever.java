@@ -24,14 +24,16 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 /**
- * The one companion a player has chosen not to lose: what would have killed it sends it to its owner's spawn point instead,
+ * The one companion a player has chosen not to lose, or their only one: what would have killed it sends it to its owner's spawn point instead,
  * whole, carrying what it carried, and waiting there.
  */
 public final class Forever extends SavedData {
@@ -45,21 +47,28 @@ public final class Forever extends SavedData {
 	}
 
 	private static final Codec<Forever> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-		Choice.CODEC.listOf().optionalFieldOf("chosen", List.of()).forGetter(saved -> new ArrayList<>(saved.chosen.values()))
+		Choice.CODEC.listOf().optionalFieldOf("chosen", List.of()).forGetter(saved -> new ArrayList<>(saved.chosen.values())),
+		UUIDUtil.CODEC.listOf().optionalFieldOf("dismissed", List.of()).forGetter(saved -> new ArrayList<>(saved.dismissed))
 	).apply(instance, Forever::new));
 
 	private static final SavedDataType<Forever> TYPE = new SavedDataType<>(
 		Identifier.parse("better-companions-justfatlard:forever"), Forever::new, CODEC, DataFixTypes.LEVEL);
 
 	private final Map<UUID, Choice> chosen = new LinkedHashMap<>();
+	/** Companions whose owner said they are not to be it, so being the only one does not make them it again. */
+	private final Set<UUID> dismissed = new HashSet<>();
 
 	/** Saved from dying this tick, and what would have killed each. They go home once the blow has run its course. */
 	private static final Map<Mob, Component> falling = new HashMap<>();
 
+	/** Whose companions have come or gone this tick. Looked at once it is over: an animal growing up is two for part of it. */
+	private static final Set<UUID> recounted = new HashSet<>();
+
 	private Forever() {}
 
-	private Forever(List<Choice> saved) {
+	private Forever(List<Choice> saved, List<UUID> dismissed) {
 		for (Choice one : saved) chosen.put(one.owner(), one);
+		this.dismissed.addAll(dismissed);
 	}
 
 	public static Forever get(MinecraftServer server) {
@@ -76,6 +85,11 @@ public final class Forever extends SavedData {
 			return false;
 		});
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
+			if (!recounted.isEmpty()) {
+				Set<UUID> owners = Set.copyOf(recounted);
+				recounted.clear();
+				owners.forEach(owner -> chooseTheOnlyOne(server, owner));
+			}
 			if (falling.isEmpty()) return;
 			Map<Mob, Component> now = Map.copyOf(falling);
 			falling.clear();
@@ -88,7 +102,29 @@ public final class Forever extends SavedData {
 			if (after.level() instanceof ServerLevel level) get(level.getServer()).becomes(before.getUUID(), after);
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> get(server).rememberHome(handler.getPlayer()));
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> falling.clear());
+		// The spawn point it goes to is the player's own, which only they being here can tell.
+		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> recount(handler.getPlayer().getUUID()));
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			falling.clear();
+			recounted.clear();
+		});
+	}
+
+	static void recount(UUID owner) {
+		recounted.add(owner);
+	}
+
+	/** With only one there is nothing to choose between. It stays chosen when a second comes along, until its owner says otherwise. */
+	private static void chooseTheOnlyOne(MinecraftServer server, UUID ownerId) {
+		ServerPlayer owner = server.getPlayerList().getPlayer(ownerId);
+		if (owner == null || PandoricalApi.loans().onLoan(owner) != null) return;
+		Roster roster = Roster.get(server);
+		UUID now = get(server).of(ownerId);
+		if (now != null && roster.find(now) != null) return;
+		List<Roster.Whereabouts> mine = roster.of(ownerId);
+		if (mine.size() != 1 || get(server).dismissed.contains(mine.getFirst().companion())) return;
+		get(server).choose(owner, mine.getFirst().companion());
+		owner.sendSystemMessage(Component.translatable("message.better-companions-justfatlard.forever.only", mine.getFirst().name()));
 	}
 
 	/** Won and dressed inside an arena that lends its players everything: going home would carry the arena's things out. */
@@ -110,14 +146,28 @@ public final class Forever extends SavedData {
 	/** One each: choosing another lets the last one go back to being mortal. */
 	public void choose(ServerPlayer owner, UUID companion) {
 		chosen.put(owner.getUUID(), new Choice(owner.getUUID(), companion, home(owner)));
+		dismissed.remove(companion);
+		setDirty();
+	}
+
+	/** Still theirs, but mortal again, and nobody in its place. */
+	public void dismiss(ServerPlayer owner) {
+		Choice was = chosen.remove(owner.getUUID());
+		if (was == null) return;
+		dismissed.add(was.companion());
 		setDirty();
 	}
 
 	public void forget(UUID companion) {
+		if (dismissed.remove(companion)) setDirty();
 		if (chosen.values().removeIf(choice -> choice.companion().equals(companion))) setDirty();
 	}
 
 	private void becomes(UUID before, Mob after) {
+		if (dismissed.remove(before)) {
+			dismissed.add(after.getUUID());
+			setDirty();
+		}
 		for (Choice choice : List.copyOf(chosen.values())) {
 			if (!choice.companion().equals(before)) continue;
 			chosen.put(choice.owner(), new Choice(choice.owner(), after.getUUID(), choice.home()));

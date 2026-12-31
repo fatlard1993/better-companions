@@ -3,6 +3,7 @@
  "message.better-companions-justfatlard.following": "%s is coming with you",
  "message.better-companions-justfatlard.whistle": "Called %s companion(s)",
  "message.better-companions-justfatlard.forever.home": "%1$s. %2$s is safe, and waiting at your spawn point",
+ "message.better-companions-justfatlard.forever.only": "%s is your forever companion: if it would die, it goes to your spawn point instead. Press J and open Companions to choose another",
  "message.better-companions-justfatlard.forever.on_loan": "You can't choose a forever companion while %s",
  "message.better-companions-justfatlard.list.needs": "The companions menu needs Pandorical on your game",
  "message.better-companions-justfatlard.whistle.none": "Nothing answered",

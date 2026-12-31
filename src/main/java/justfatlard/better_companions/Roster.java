@@ -91,6 +91,7 @@ public final class Roster extends SavedData {
 		roster.seen.put(entity.getUUID(), new Whereabouts(entity.getUUID(), owner, level.dimension(),
 			entity.blockPosition(), entity.getDisplayName().getString(), Optional.of(entity.getType())));
 		roster.setDirty();
+		Forever.recount(owner);
 	}
 
 	/**
@@ -116,7 +117,10 @@ public final class Roster extends SavedData {
 	}
 
 	public void drop(UUID companion) {
-		if (seen.remove(companion) != null) setDirty();
+		Whereabouts gone = seen.remove(companion);
+		if (gone == null) return;
+		setDirty();
+		Forever.recount(gone.owner());
 	}
 
 	/** One companion's line, or null if the list has never had it. */
