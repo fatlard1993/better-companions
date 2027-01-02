@@ -4,6 +4,9 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.3.0": [
+      "Pigs, foxes, goats, frogs and parrots that travel with you each have a talent: a pig roots up finds, a fox brings you what you hunted, a goat rams what is after you, a frog eats small slimes, and a parrot calls out creepers."
+    ],
     "1.2.5": [
       "Putting armor on a dragon, or any other creature with no companion armor of its own here, no longer wipes off what is drawn on it, such as its saddle.",
       "A mooshroom sheared into a cow is still your companion and still wears its armor, and a companion that turns into anything that can't wear armor drops it for you."
