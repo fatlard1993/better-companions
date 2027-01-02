@@ -4,6 +4,10 @@
     "Crouch and offer an animal what it already likes, sweet berries to a fox, wheat to a cow, and it follows, waits and fights beside you the way a wolf does."
   ],
   "versions": {
+    "1.2.5": [
+      "Putting armor on a dragon, or any other creature with no companion armor of its own here, no longer wipes off what is drawn on it, such as its saddle.",
+      "A mooshroom sheared into a cow is still your companion and still wears its armor, and a companion that turns into anything that can't wear armor drops it for you."
+    ],
     "1.2.4": [
       "Any mob can wear a flower crown: a button beside each of your companions, and one in the Companions menu for whatever you are looking at.",
       "Your only companion is your forever companion until you say otherwise, and pressing Forever again ends it."
