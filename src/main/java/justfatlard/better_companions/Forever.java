@@ -99,7 +99,10 @@ public final class Forever extends SavedData {
 		});
 		// A hatchling growing up, or a mooshroom shorn into a cow, is a new animal in the old one's place.
 		ServerLivingEntityEvents.MOB_CONVERSION.register((before, after, how) -> {
-			if (after.level() instanceof ServerLevel level) get(level.getServer()).becomes(before.getUUID(), after);
+			if (!(after.level() instanceof ServerLevel level)) return;
+			Companions.carryOver(before, after);
+			CompanionArmor.carryOver(level, before, after);
+			get(level.getServer()).becomes(before.getUUID(), after);
 		});
 		ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> get(server).rememberHome(handler.getPlayer()));
 		// The spawn point it goes to is the player's own, which only they being here can tell.

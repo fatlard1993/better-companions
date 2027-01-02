@@ -84,6 +84,13 @@ public final class Companions {
 		return sitting;
 	}
 
+	/** What this has turned into is its owner's still, where it is an animal this mod tames: a mooshroom shorn into a cow. */
+	static void carryOver(Mob before, Mob after) {
+		if (!hasOwner(before) || hasOwner(after) || !stateOf(before).isOwned() || !CompanionSpecies.isTameable(after)) return;
+		setState(after, stateOf(before));
+		Roster.note(after);
+	}
+
 	/** Bind an animal to a player, the first time they win it over. */
 	public static void tame(Mob mob, Player player) {
 		if (mob instanceof TamableAnimal tamable) {

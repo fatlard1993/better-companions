@@ -121,6 +121,24 @@ public final class CompanionArmor {
 		if (mob.getDropChances().byEquipment(EquipmentSlot.BODY) == 1.0F && canWear(mob)) mob.setGuaranteedDrop(EquipmentSlot.BODY);
 	}
 
+	/**
+	 * A companion has turned into another creature: a mooshroom shorn, a pig struck by lightning. What it
+	 * becomes wears the same armour if it is a companion too, and otherwise the armour is left on the ground.
+	 * Nothing is left on the old one to do here when the game has moved what it wore itself.
+	 */
+	static void carryOver(ServerLevel level, Mob before, Mob after) {
+		ItemStack worn = worn(before).copy();
+		if (!isCompanionArmor(worn)) return;
+		before.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
+		if (!canWear(after) || !worn(after).isEmpty()) {
+			before.spawnAtLocation(level, worn);
+			return;
+		}
+		after.setItemSlot(EquipmentSlot.BODY, worn);
+		after.setGuaranteedDrop(EquipmentSlot.BODY);
+		show(after);
+	}
+
 	/** Take it back off. Returns whether there was anything to take. */
 	public static boolean unequip(Player player, Mob mob) {
 		ItemStack worn = worn(mob);
