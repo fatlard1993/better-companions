@@ -2,11 +2,14 @@ package justfatlard.better_companions.gametest;
 
 import justfatlard.better_companions.CompanionArmor;
 import justfatlard.better_companions.Companions;
+import justfatlard.pandorical.api.PandoricalApi;
+import justfatlard.pandorical.client.renderer.EntityOverlayStore;
 import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -14,6 +17,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Strider;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.AABB;
@@ -47,6 +51,23 @@ public final class ArmourComesBack implements FabricClientGameTest {
 				level.addFreshEntity(saved);
 				dies(level, saved, second, "armour an earlier build put on");
 			});
+			// One there is no paint for here is its own mod's to draw: a dragon's saddle is laid on the same way.
+			Identifier own = Identifier.withDefaultNamespace("textures/entity/strider/strider.png");
+			Strider strider = world.getServer().computeOnServer(server -> {
+				Strider made = EntityTypes.STRIDER.create(server.overworld(), EntitySpawnReason.COMMAND);
+				made.snapTo(world.getConnection().getServerPlayer().position().add(0, 2, 5));
+				made.setNoAi(true);
+				server.overworld().addFreshEntity(made);
+				PandoricalApi.entityOverlays().set(made, own);
+				return made;
+			});
+			context.waitFor(client -> own.equals(EntityOverlayStore.get(strider.getId())));
+			world.getServer().runOnServer(server -> {
+				strider.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.IRON_HORSE_ARMOR));
+				CompanionArmor.show(strider);
+			});
+			context.waitTicks(10);
+			check(context.computeOnClient(client -> own.equals(EntityOverlayStore.get(strider.getId()))), "putting armour on wiped what another mod draws on it");
 		}
 		System.out.println("[better-companions test] PASSED ArmourComesBack");
 	}

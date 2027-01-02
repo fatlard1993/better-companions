@@ -145,6 +145,8 @@ public final class CompanionArmor {
 	 * re-reading the body slot the game persisted.
 	 */
 	public static void show(Mob mob) {
+		// Nothing was painted for it here, and what is drawn on it is its own mod's: a dragon's saddle, say.
+		if (grownLayoutFor(mob) == null) return;
 		ItemStack worn = worn(mob);
 		// Babies too, in their own layout: the overlay re-submits whichever model the renderer
 		// is using, and since 26.3 a baby's is its own, with its own skin.
