@@ -29,6 +29,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 - **They come with you through portals and teleports**, and **the whistle reaches all of them**, anywhere in the world or in another dimension, or only the one you pick in the menu.
 - **Crouch and click with an empty hand** on your own companion: wait here, or come along again. A waiting companion sits.
 - **Your forever companion never dies.** Your first is it until you choose another in the companions menu, and what would have killed it sends it to your spawn point instead, whole and waiting for you.
+- **Five kinds have a talent**, used by themselves: a pig roots up finds, a fox brings you what you hunted, a goat rams what is after you, a frog eats small slimes, and a parrot calls out a creeper.
 - **Petting works on any animal**, yours, anyone's or nobody's.
 - **A flower crown** for any mob you like, yours or wild, on or off as you choose.
 - **Horse armour**, in all six tiers, fits any companion.
@@ -38,6 +39,7 @@ Win over an animal while seven others are following within 24 blocks and you ear
 ## Learn more
 
 - [Following, waiting and fighting](docs/following.md): waiting, portals and teleports, the whistle, what a companion does when it is hit, and farm animals.
+- [Talents](docs/talents.md): what a pig, fox, goat, frog and parrot do by themselves, how often, and what they leave alone.
 - [Controls](docs/controls.md): every click, button, key and command, petting, and releasing a companion.
 - [Training a horse](docs/training.md): what teaches a horse what, how long it takes, and what does not count.
 - [Your forever companion](docs/forever.md): the companions menu, choosing one, and what happens when it falls.

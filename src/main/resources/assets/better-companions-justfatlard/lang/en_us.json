@@ -1,4 +1,9 @@
 {
+ "message.better-companions-justfatlard.talent.pig": "%1$s sniffed out a find: %2$s",
+ "message.better-companions-justfatlard.talent.parrot.ahead": "%s: creeper ahead!",
+ "message.better-companions-justfatlard.talent.parrot.behind": "%s: creeper behind you!",
+ "message.better-companions-justfatlard.talent.parrot.left": "%s: creeper on your left!",
+ "message.better-companions-justfatlard.talent.parrot.right": "%s: creeper on your right!",
  "message.better-companions-justfatlard.staying": "%s will wait here",
  "message.better-companions-justfatlard.following": "%s is coming with you",
  "message.better-companions-justfatlard.whistle": "Called %s companion(s)",

@@ -29,6 +29,8 @@ public final class CompanionGoals {
 	private static final int STAY_PRIORITY = 0;
 	private static final int LIE_DOWN_PRIORITY = 1;
 	private static final int SETTLED_WANDER_PRIORITY = 2;
+	/** A companion at its talent neither follows nor fights until it is done, and waiting still calls it off. */
+	private static final int TALENT_PRIORITY = 3;
 	private static final int FOLLOW_PRIORITY = 6;
 	private static final int ATTACK_PRIORITY = 5;
 
@@ -56,6 +58,7 @@ public final class CompanionGoals {
 		mob.getGoalSelector().addGoal(LIE_DOWN_PRIORITY, new LieDownGoal(mob));
 
 		mob.getGoalSelector().addGoal(FOLLOW_PRIORITY, new FollowOwnerGoal(mob, FOLLOW_SPEED));
+		justfatlard.better_companions.talent.Talents.install(mob, TALENT_PRIORITY);
 
 		// Melee goals steer a body around, so they need something that knows how to path. Every
 		// animal on the roster is one; the check is here so a future addition that is not fails by

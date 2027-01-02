@@ -79,6 +79,7 @@ public class Main implements ModInitializer {
 		CompanionMenu.register();
 		Training.register();
 		Forever.register();
+		justfatlard.better_companions.talent.Talents.register();
 		Crown.register();
 		CompanionScreen.register();
 

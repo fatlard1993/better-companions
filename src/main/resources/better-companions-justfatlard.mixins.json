@@ -4,8 +4,14 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"BeeStingMixin",
+		"FoxKeepsMixin",
+		"FoxSearchMixin",
 		"HorseRangeAccessor",
+		"ItemBornMixin",
+		"ItemEntityAccessor",
 		"MobAccessor",
+		"PrepareRamMixin",
+		"RamTargetMixin",
 		"TamedTargetMixin",
 		"TamedRosterMixin",
 		"SnowGolemArmorMixin"

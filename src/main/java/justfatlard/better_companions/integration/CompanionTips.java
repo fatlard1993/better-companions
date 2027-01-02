@@ -2,6 +2,7 @@ package justfatlard.better_companions.integration;
 
 import justfatlard.better_companions.CompanionSpecies;
 import justfatlard.better_companions.Companions;
+import justfatlard.better_companions.talent.Talents;
 import justfatlard.block_tip.api.BlockTipApi;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
@@ -23,6 +24,7 @@ public final class CompanionTips {
 
 	public static void register() {
 		BlockTipApi.describeEntity((entity, player) -> describe(entity, player));
+		BlockTipApi.describeEntity((entity, player) -> Companions.hasOwner(entity) ? Talents.wordsFor(entity.getType()) : null);
 	}
 
 	private static String describe(Entity entity, net.minecraft.server.level.ServerPlayer player) {
